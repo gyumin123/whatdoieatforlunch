@@ -146,30 +146,3 @@ function loadComponent(id, filePath, callback) {
     request.send();
 }
 
-const deleteLocalStorageItems = (keys) => {
-    if (!window.localStorage) {
-        console.error("이 브라우저는 Local Storage를 지원하지 않습니다.");
-        return;
-    }
-
-    keys.forEach(key => {
-        window.localStorage.removeItem(key);
-        console.log(`Local Storage 키 '${key}'가 삭제되었습니다.`);
-    });
-
-
-};
-
-const initializeDeleteButton = () => {
-    const $deletelocal = document.getElementById("delete-localstorage");
-    if ($deletelocal) {
-        $deletelocal.addEventListener("click", function (e) {
-            const keysToDelete = ['검색데이터', '검색결과'];
-            deleteLocalStorageItems(keysToDelete);
-        });
-    } else {
-        console.error("ID 'delete-localstorage'를 가진 요소를 찾을 수 없습니다. (HTML ID를 확인하세요)");
-    }
-};
-
-document.addEventListener('DOMContentLoaded', initializeDeleteButton);
