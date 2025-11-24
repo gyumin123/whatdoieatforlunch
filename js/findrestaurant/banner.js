@@ -10,7 +10,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     let index = 0;
     const slideCount = slides.length;
-    const time = 3000; // 전환 주기 (3초)
+    const time = 5000; // 전환 주기 (3초)
 
     // 슬라이드 이동 함수
     function moveSlide() {
