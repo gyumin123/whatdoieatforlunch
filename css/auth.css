@@ -1,6 +1,4 @@
-/* ============================
-   페이지 전체 레이아웃
-============================ */
+
 .page-container {
     padding-top: 2rem;
     display: flex;
@@ -11,7 +9,7 @@
 }
 
 
-/*티켓 전체 배경*/
+
 .auth-container {
     position: relative;
     width: 65rem;
@@ -22,7 +20,7 @@
 }
 
 
-/*L*/
+
 .auth-image {
     flex: 0 0 30%;
 }
@@ -32,7 +30,7 @@
 }
 
 
-/* 제목/설명*/
+
 #authTitle,
 #authDesc {
     position: absolute;
@@ -49,7 +47,7 @@
 }
 
 
-/*R 영역*/
+
 .auth-form {
     flex: 0 0 70%;
     height: 100%;
@@ -66,14 +64,14 @@
     overflow: hidden;
 }
 
-/* 로그인*/
+
 .auth-form.login-mode {
     justify-content: center;
     align-items: center;
     padding: 0;
 }
 
-/* 회원가입,프로필수정 폼 */
+
 .auth-form:has(form input:nth-of-type(2)),
 .auth-form:has(form input:nth-of-type(3)) {
     justify-content: center;
@@ -83,7 +81,7 @@
 }
 
 
-/* 폼 내부*/
+
 .auth-form form {
     width: 80%;
     max-width: 28rem;
@@ -97,7 +95,7 @@
 }
 
 
-/* INPUT */
+
 label {
     width: 100%;
     color: #fff;
@@ -124,7 +122,7 @@ input:focus {
 }
 
 
-/*해시태그*/
+
 #tagSection {
     width: 100%;
     margin-top: 0.2rem;
@@ -167,14 +165,14 @@ input:focus {
 }
 
 
-/*버튼*/
+
 .btn-submit {
     width: 100%;
     padding: 0.65rem;
     margin-top: 0.3rem;
 
-    background: #222;
-    color: #fff;
+    background: #FFC5BF;
+    color: #242424;
 
     border: none;
     border-radius: 0.35rem;
@@ -183,11 +181,11 @@ input:focus {
 }
 
 .btn-submit:hover {
-    background: #444;
+    background: #FF9C93;
 }
 
 
-/*링크*/
+
 .auth-links {
     margin-top: 0.3rem;
     font-size: 0.75rem;
@@ -200,7 +198,7 @@ input:focus {
     text-decoration: none;
 }
 
-/* 모든 메시지 요소 공통 정렬/스타일 */
+
 .msg,
 .error-text,
 #tagMessage,
@@ -214,17 +212,17 @@ input:focus {
     margin-bottom: 0.3rem;
 }
 
-/* msg 기본 숨김 / 활성화 / 오류 색상 */
+
 .msg { display: none; }
 .msg.active { display: block; }
 .msg.error { color: lightpink; }
 
-/* 폼 상태 메시지(색/두께만 다름) */
+
 .form-status {
     font-weight: 600;
     font-size: 0.75rem;
 }
-/* 프로필 수정에서 동적으로 생성되는 에러메시지에도 동일한 스타일 적용 */
+
 .profile-mode .error-text {
     display: none;
 }
@@ -234,7 +232,7 @@ input:focus {
 
 
 
-/*해시태그 로딩 */
+
 .pending-tag {
     display: flex;
     align-items: center;
