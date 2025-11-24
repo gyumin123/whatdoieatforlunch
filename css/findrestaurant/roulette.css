@@ -41,7 +41,6 @@ body {
 }
 
 .modal-over {
-
     position: fixed;
     top: 0;
     left: 0;
@@ -58,9 +57,13 @@ body {
 .modal-over.hidden {
     display: none;
 }
-/*#roulette-modal:not(.hidden) {
-    display: none;
-}*/
+
+#roulette-modal:not(.hidden) {
+        display: none;
+}
+#roulette-modal.modal-over.active {
+    display: flex;
+}
 .modal-content {
     background-color: white;
     border-radius: 1.5rem;

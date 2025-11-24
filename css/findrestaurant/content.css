@@ -135,7 +135,7 @@
 }
 #shop .store-list > .loading >.caption {
     align-self: center;
-    color: tomato;
+    color: #000000;
     font-weight: bold;
 }
 

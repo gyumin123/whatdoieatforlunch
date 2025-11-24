@@ -113,7 +113,7 @@ function loadStoreList() {
 
     const xhr = new XMLHttpRequest();
 
-    // 🌟 로딩 시작 시간 기록
+
     const startTime = Date.now();
 
     xhr.onreadystatechange = () => {
@@ -122,15 +122,12 @@ function loadStoreList() {
             return;
         }
 
-        // 🌟 2. 데이터 로드가 완료되면, 2초 지연 시간을 계산합니다.
         const elapsedTime = Date.now() - startTime;
-        const minimumDelay = 2000; // 최소 2초 (2000ms)
-        const delayToWait = Math.max(0, minimumDelay - elapsedTime); // 2초에서 경과 시간을 뺀 나머지 대기 시간
+        const minimumDelay = 2000;
+        const delayToWait = Math.max(0, minimumDelay - elapsedTime);
 
-        // 🌟 3. 계산된 지연 시간 후에 결과 처리 로직 실행
         setTimeout(() => {
 
-            // 결과 표시 전에 로딩 메시지 제거
             clearStoreList();
 
             if (xhr.status >= 200 && xhr.status < 400) {

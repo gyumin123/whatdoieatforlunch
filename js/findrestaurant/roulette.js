@@ -190,7 +190,7 @@ const spinRoulette = () => {
 
 
 openBtn.addEventListener('click', () => {
-
+    modal.classList.toggle('active');
     const storedDataString = localStorage.getItem('검색결과');
     const storedData = JSON.parse(storedDataString || '[]');
 
@@ -219,6 +219,7 @@ openBtn.addEventListener('click', () => {
 });
 
 closeBtn.addEventListener('click', () => {
+    modal.classList.toggle('active');
     isOpen = false;
     resetRoulette();
     updateDOM();
