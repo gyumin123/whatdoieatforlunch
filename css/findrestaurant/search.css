@@ -1,0 +1,301 @@
+
+#search {
+    width: 60rem;
+    height: 23rem;
+    background: #eaeaeac9;
+    backdrop-filter: blur(10px);
+    position: absolute; /* 절대 위치 지정 */
+    top: 50%;           /* 상단에서 50% 위치 */
+    left: 50%;          /* 좌측에서 50% 위치 */
+    transform: translate(-50%,-50%); /* 요소 크기의 절반만큼 되돌려 정확히 중앙에 배치 */
+    color: #4D4D4D;
+    font-weight: 600;
+    font-size: 1rem;
+    box-shadow: 0 0.25rem 1rem rgba(0, 0, 0, 0.08);
+    border-radius: 0.5rem;
+}
+
+@media screen and (min-height: 750px) and (max-height: 1100px) {
+    #search {
+        top: 35%;
+    }
+}
+
+#search #searchForm {
+    padding: 4rem;
+    display: flex;
+    gap : 2rem;
+    flex-direction: row;
+    align-self: center;
+justify-content: center;}
+#search #searchForm .degree {
+    top: 8rem;
+    gap: 2rem;
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+}
+#search #searchForm .button {
+    position: absolute;
+    bottom: -5rem;
+    left: calc(50% - 4rem);
+    background-image: linear-gradient(to right, #f06000, #ff8c42);    color: #fff;
+    border: none;
+    border-radius: 0.75rem;
+    padding: 0.9rem 2rem;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(240, 96, 0, 0.3);
+    transition: all 0.3s ease;
+}
+
+#search #searchForm .button:hover {
+    background-color: #d85300; /* 약간 어두운 오렌지로 hover 효과 */
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(240, 96, 0, 0.4);
+}
+
+#search #searchForm .button:active {
+    transform: translateY(0);
+    box-shadow: 0 3px 10px rgba(240, 96, 0, 0.25);
+}
+#search > #searchForm > .degree{
+    grid-column: 1 / -1;
+    display: grid;
+    /* 여기서 minmax 값을 조정하여 크기를 키웁니다. */
+    grid-template-columns: repeat(auto-fit, minmax(45rem, 1fr));
+    gap: 2rem;
+    margin-top: 1rem;
+
+}
+.range-wrapper {
+    position: relative;
+    width: 100%;
+    height: 8px;
+}
+
+.range-wrapper::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 8px;
+    border-radius: 5px;
+    background: #ddd;
+    z-index: 1;
+}
+.custom-text {
+    margin-bottom: 1rem;
+    display: block;
+}
+.range-progress {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 8px;
+    border-radius: 5px;
+    background: linear-gradient(90deg, #f06000, #ff8c42);
+    pointer-events: none;
+    z-index: 2;
+    transition: width 0.1s ease;
+}
+input[type="range"] {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 8px;
+    background: transparent;
+    outline: none;
+    cursor: pointer;
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 3;
+}
+/* 트랙 투명하게 */
+input[type="range"]::-webkit-slider-runnable-track {
+    width: 100%;
+    height: 8px;
+    background: transparent;
+}
+
+input[type="range"]::-moz-range-track {
+    width: 100%;
+    height: 8px;
+    background: transparent;
+}
+
+/* 썸 (손잡이) - 제일 위 */
+input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #fff;
+    border: 3px solid #f06000;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+    margin-top: -10px;
+    position: relative;
+    z-index: 4;
+}
+
+input[type="range"]::-webkit-slider-thumb:hover {
+    transform: scale(1);
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.3);
+    transform-origin: left;
+
+}
+
+input[type="range"]::-moz-range-thumb {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #fff;
+    border: 3px solid #f06000;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+    position: relative;
+    z-index: 4;
+}
+
+input[type="range"]::-moz-range-thumb:hover {
+    transform: scale(1.15);
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.3);
+}
+#laziness-marks {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.75rem;
+    color: #666;
+    margin-top: 0.25rem;
+    position: relative;
+    margin-top: 1rem;
+}
+
+
+
+#hunger-marks {
+
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.75rem;
+    color: #666;
+    margin-top: 0.25rem;
+    position: relative;
+    margin-top: 1rem;
+}
+
+
+.degree >.button-container >.button-container {
+    grid-column: 1 / -1;
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 1rem;
+}
+
+.degree >.button-container >.button {
+    background-color: #f06000;
+    color: #fff;
+    border: none;
+    border-radius: 0.75rem;
+    padding: 0.9rem 2rem;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(240, 96, 0, 0.3);
+    transition: all 0.3s ease;
+}
+
+.degree >.button-container >.button:hover {
+    background-color: #d85300;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(240, 96, 0, 0.4);
+}
+
+.degree >.button-container >.button:active {
+    transform: translateY(0);
+    box-shadow: 0 3px 10px rgba(240, 96, 0, 0.25);
+}
+/* Select & Date Input 세련된 스타일 */
+select, input[type="date"] {
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    background-color: transparent;
+    border: none;
+    border-bottom: 2px solid #d0d0d0;
+    border-radius: 0;
+    padding: 0.75rem 0;
+    font-size: 1rem;
+    font-weight: 500;
+    color: #888;
+    cursor: pointer;
+    outline: none;
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+/* Select 화살표 아이콘 */
+select {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 16 16'%3E%3Cpath fill='%23888' d='M8 11L3 6h10z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right center;
+    padding-right: 2rem;
+}
+
+/* Placeholder 스타일 */
+select option[disabled] {
+    color: #bbb;
+}
+select[name="dong"] option:disabled {
+    color: #bbb;
+}
+    /* 값이 선택된 경우 */
+select:valid, input[type="date"]:valid {
+    color: #222;
+    font-weight: 600;
+}
+
+/* Hover 효과 */
+select:hover, input[type="date"]:hover {
+    border-bottom-color: #f06000;
+}
+
+/* Focus 효과 */
+select:focus, input[type="date"]:focus {
+    border-bottom-color: #f06000;
+    color: #222;
+    font-weight: 600;
+}
+
+/* Date input 스타일 */
+input[type="date"] {
+    padding-right: 0;
+    color: #888;
+    bottom: 0.24rem;
+    display: block;
+
+}
+
+input[type="date"]::-webkit-calendar-picker-indicator {
+    cursor: pointer;
+    opacity: 0.5;
+    transition: opacity 0.3s ease;
+    filter: grayscale(100%);
+}
+
+input[type="date"]::-webkit-calendar-picker-indicator:hover {
+    opacity: 0.8;
+}
+
+input[type="date"]:valid::-webkit-calendar-picker-indicator {
+    filter: grayscale(0%);
+}
+
+

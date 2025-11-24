@@ -1,0 +1,175 @@
+/* 모달 전체 래퍼 */
+.diary-modal {
+    position: fixed;
+    inset: 0;
+    display: none;
+    z-index: 20;
+}
+
+/* 열렸을 때 */
+.diary-modal.open {
+    display: block;
+}
+
+/* 반투명 배경 */
+.diary-modal-backdrop {
+    position: absolute;
+    inset: 0;
+    background-color: #00000080;
+}
+
+/* 중앙 다이얼로그 */
+.diary-modal-dialog {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 22rem;
+    max-width: 90vw;
+    background-color: #ffffff;
+    border-radius: 0.75rem;
+    box-shadow: 0 0.5rem 1.5rem #00000040;
+    transform: translate(-50%, -50%);
+    display: flex;
+    flex-direction: column;
+}
+
+/* 헤더 */
+.diary-modal-header {
+    align-items: baseline;
+    border-bottom: 0.06rem solid #f0f0f5;
+    display: flex;
+    justify-content: space-between;
+    padding: 0.9rem 1rem 0.4rem;
+}
+
+.diary-modal-title {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #333333;
+}
+
+.diary-modal-date {
+    font-size: 0.8rem;
+    color: #888888;
+}
+
+/* 바디 */
+.diary-modal-body {
+    padding: 0.6rem 1rem 0.4rem;
+}
+
+#diaryModalContent {
+    width: 100%;
+    min-height: 7rem;
+    resize: vertical;
+    border-radius: 0.5rem;
+    border: 0.0625rem solid #dddddd;
+    padding: 0.5rem 0.6rem;
+    font: inherit;
+    font-size: 0.85rem;
+    color: #333333;
+}
+
+#diaryModalContent:focus {
+    outline: none;
+}
+
+/* 푸터 버튼들 */
+.diary-modal-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.4rem;
+    padding: 0.6rem 1rem 0.8rem;
+    border-top: 0.06rem solid #f0f0f0;
+}
+
+/* 공통 버튼 */
+.diary-btn {
+    padding: 0.35rem 0.8rem;
+    border-radius: 999rem;
+    border: 0.06rem solid #dddddd;
+    background-color: #ffffff;
+    font-size: 0.8rem;
+    cursor: pointer;
+}
+
+/* 취소 */
+.diary-btn.ghost {
+    color: #666666;
+}
+
+/* 삭제 */
+.diary-btn.delete {
+    border-color: #ff6b6b;
+    color: #ff6b6b;
+}
+
+/* 저장 */
+.diary-btn.primary {
+    border-color: #ff9361;
+    background-color: #ff9361;
+    color: #ffffff;
+}
+
+/* 아코디언 스타일 */
+.diary-item {
+    border-radius: 0.5rem;
+    border: 0.06rem solid #e5e5ea;
+    background-color: #ffffff;
+    overflow: hidden;
+    font-size: 0.8rem;
+}
+
+.diary-summary {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.4rem 0.6rem;
+    cursor: pointer;
+}
+
+.diary-date {
+    font-weight: 600;
+    color: #333333;
+    min-width: 5rem;
+}
+
+.diary-preview {
+    flex: 1;
+    color: #666666;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.diary-summary-actions {
+    display: flex;
+    gap: 0.3rem;
+}
+
+.diary-action-btn {
+    border-radius: 999rem;
+    border: 0.06rem solid #dddddd;
+    background-color: #ffffff;
+    padding: 0.15rem 0.5rem;
+    font-size: 0.75rem;
+    cursor: pointer;
+}
+
+.diary-action-btn.edit {
+    border-color: #FF9153;
+    background-color: #FF9153;
+    color: #ffffff;
+}
+
+.diary-action-btn.delete {
+    border-color: #ff6b6b;
+    color: #ff6b6b;
+}
+
+.diary-body {
+    padding: 0.5rem 0.7rem 0.6rem;
+    border-top: 0.06rem solid #f0f0f0;
+    color: #444444;
+    white-space: pre-wrap;
+}

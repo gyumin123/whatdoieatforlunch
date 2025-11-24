@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8" />
+    <title>회원가입 · 로그인</title>
+
+    <!-- 공통 스타일 -->
+    <link rel="stylesheet" href="../css/common.css" />
+    <link rel="stylesheet" href="../css/header.css" />
+    <link rel="stylesheet" href="../css/footer.css" />
+    <link rel="stylesheet" href="../css/floating.css" />
+
+    <!-- 개별 스타일 -->
+    <link rel="stylesheet" href="../css/auth.css" />
+
+    <!-- 공통 스크립트 -->
+    <script defer src="../js/common.js"></script>
+    <!-- 페이지 전용 스크립트 -->
+    <script defer src="../js/auth.js"></script>
+</head>
+
+<body>
+
+
+<div id="header"></div>
+
+<main class="page-container">
+
+    <div class="auth-container">
+
+
+        <h2 class="auth-title" id="authTitle">LOGIN</h2>
+        <p class="auth-desc" id="authDesc"></p>
+
+
+        <div class="auth-image">
+            <img src="../images/log-in.jpg" alt="로그인 배경" id="authBg" />
+        </div>
+
+
+        <div class="auth-form">
+
+            <form id="authForm" novalidate>
+                <label>EMAIL</label>
+                <input type="email" id="email" placeholder="user@example.com" />
+                <p class="error-text" id="emailError"></p>
+
+                <label>PASSWORD</label>
+                <input type="password" id="password" placeholder="••••••••" />
+                <p class="error-text" id="passwordError"></p>
+
+                <div id="tagSection">
+                    <label>선호 음식 해시태그</label>
+                    <input type="text" id="tagInput" placeholder="예: 짜장면, 돈까스, 파스타..." />
+                    <p id="tagMessage" class="tag-message"></p>
+                    <ul id="tagList"></ul>
+                </div>
+
+                <p class="form-status" id="formStatus"></p>
+
+                <button type="submit" class="btn-submit">로그인</button>
+            </form>
+
+            <div class="auth-links">
+                <a href="#" id="toggleForm">회원가입</a> |
+                <a href="#" id="logoutBtn" class="hidden">로그아웃</a>
+            </div>
+
+        </div>
+    </div>
+</main>
+
+<div id="footer"></div>
+
+</body>
+</html>

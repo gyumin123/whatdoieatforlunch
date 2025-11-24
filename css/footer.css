@@ -1,0 +1,39 @@
+
+.footer {
+    background: #eee;
+    padding: 1.2rem 0;
+    font-size: 0.8rem;
+    color: #555;
+}
+
+.footer-inner {
+    max-width: 90rem;
+    margin: 0 auto;
+    padding: 0 1.75rem;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+}
+
+
+.customer {
+    line-height: 1.45;
+    font-size: 0.8rem;
+    margin-bottom: 0.4rem;
+}
+
+.customer strong {
+    font-weight: 700;
+    color: #222;
+}
+
+
+.footer-bottom {
+    width: 100%;
+    border-top: 0.0625rem solid #ddd;
+    padding-top: 0.6rem;
+    text-align: center;
+    font-size: 0.75rem;
+    color: #888;
+}

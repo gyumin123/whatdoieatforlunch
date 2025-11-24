@@ -1,0 +1,101 @@
+
+.floating-wrapper {
+    position: fixed;
+    bottom: 17rem;
+    right: 3rem;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+
+.floating-peco {
+    position: relative;
+    width: 5.5rem;
+    height: 5.5rem;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+    z-index: 2;
+}
+
+
+.floating-wrapper::before {
+    content: "";
+    position: absolute;
+    top: -2rem;
+    left: -4rem;
+    width: 10rem;
+    height: 8rem;
+    background: transparent;
+}
+
+.floating-peco:hover {
+    transform: scale(1.05);
+}
+
+.peco-img {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+
+.peco-arc {
+    position: absolute;
+    top: -1.6rem;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 7rem;
+    height: 3rem;
+    pointer-events: none;
+}
+
+.peco-text {
+    fill: #e74c3c;
+    font-size: 1rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.0625rem;
+    font-family: "Pretendard", sans-serif;
+    paint-order: stroke;
+    stroke: white;
+    stroke-width: 0.125rem;
+}
+
+
+.floating-profile {
+    position: absolute;
+    top: 1rem;
+    left: -3rem;
+    opacity: 0;
+    pointer-events: none;
+    transform: scale(0.8) translateY(0.625rem);
+    transition: all 0.35s cubic-bezier(0.25, 1, 0.5, 1);
+    z-index: 1;
+}
+
+
+.floating-profile img {
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 50%;
+    background: #eaeaea;
+    padding: 0.6rem;
+    object-fit: contain;
+    cursor: pointer;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.floating-profile img:hover {
+    transform: scale(1.1);
+}
+
+
+.floating-wrapper:hover .floating-profile,
+.floating-profile:hover {
+    opacity: 1;
+    pointer-events: auto;
+    transform: scale(1) translateY(0);
+    z-index: 10;
+}

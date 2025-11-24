@@ -1,0 +1,287 @@
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+.main-body {
+    min-height: 100vh;
+    background: linear-gradient(to bottom right, #fce4ec, #e1bee7, #bbdefb);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+}
+
+
+.open-btn {
+    background-image: linear-gradient(to right, #fb923c, #f59e0b);
+    color: white;
+    padding: 1rem 2rem;
+    border-radius: 9999px;
+    font-size: 1.25rem;
+    font-weight: 700;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1); /* shadow-lg */
+    transition: all 0.2s ease;
+    border: none;
+    cursor: pointer;
+    transform: translate(23rem,-2rem);
+}
+
+.open-btn:hover {
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+    transform: translate(23rem,-2rem) scale(1.05);
+}
+
+.modal-over {
+
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    z-index: 2000;
+}
+
+.modal-over.hidden {
+    display: none;
+}
+/*#roulette-modal:not(.hidden) {
+    display: none;
+}*/
+.modal-content {
+    background-color: white;
+    border-radius: 1.5rem;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+    max-width: 28rem;
+    width: 100%;
+    padding: 2rem;
+    position: relative;
+}
+
+.close-btn {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    color: #9ca3af;
+    transition: color 0.15s ease-in-out;
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+.close-btn:hover {
+    color: #4b5563; /* hover:text-gray-600 */
+}
+
+.close-icon::before { /* 기존 커스텀 CSS 유지 */
+    content: "✕";
+    font-size: 24px;
+}
+
+.modal-title {
+    /* text-3xl font-bold text-center mb-6 */
+    font-size: 1.875rem; /* text-3xl */
+    font-weight: 700; /* font-bold */
+    text-align: center;
+    margin-bottom: 1.5rem; /* mb-6 */
+    /* bg-gradient-to-r from-pink-500 to-purple-500 */
+    background-image: linear-gradient(to right, #f06000, #ff8c42);
+    /* clip-text-gradient (커스텀 CSS) */
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+/* ==================================== */
+/* 4. 룰렛 영역 */
+/* ==================================== */
+.wheel-area {
+    /* relative w-72 h-72 mx-auto mb-6 */
+    position: relative;
+    width: 18rem; /* w-72 */
+    height: 18rem; /* h-72 */
+    margin-left: auto; /* mx-auto */
+    margin-right: auto; /* mx-auto */
+    margin-bottom: 1.5rem; /* mb-6 */
+}
+
+.roulette-container {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    border-radius: 50%;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    transition: transform 4s cubic-bezier(0.17, 0.67, 0.12, 0.99);
+}
+
+.roulette-svg {
+    width: 100%;
+    height: 100%;
+}
+
+.indicator-center {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+}
+
+.indicator-inner {
+    width: 4rem;
+    height: 4rem;
+    background-color: white;
+    border-radius: 50%;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 4px solid #FFAA81;
+}
+
+.indicator-emoji {
+    font-size: 1.5rem;
+}
+
+.pointer {
+
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translate(-50%, -0.5rem);
+}
+
+.pointer-triangle {
+
+    width: 0;
+    height: 0;
+    border-left: 8px solid transparent;
+    border-right: 8px solid transparent;
+    border-top: 8px solid #ef4444; /* red-500 */
+}
+
+.result-display {
+
+    margin-bottom: 1.5rem;
+    padding: 1rem;
+    background-image: linear-gradient(to right, #ffd8b1, #ffefd8);
+    border-radius: 1rem;
+    text-align: center;
+}
+
+.result-display.hidden {
+    display: none;
+}
+
+@keyframes bounce-custom {
+    0%, 100% {
+        transform: translateY(-25%);
+        animation-timing-function: cubic-bezier(0.8, 0, 1, 1);
+    }
+    50% {
+        transform: translateY(0);
+        animation-timing-function: cubic-bezier(0, 0, 0.2, 1);
+    }
+}
+
+.animate-bounce-custom {
+    animation: bounce-custom 1s infinite;
+}
+
+.result-caption {
+    font-size: 0.875rem;
+    color: orange;
+    margin-bottom: 0.25rem;
+}
+
+.result-text {
+    font-size: 1.875rem;
+    font-weight: 700;
+    color: #f06000;
+}
+.result-menu {
+
+    font-size: 0.675rem;
+    font-weight: 700;
+    color: #ff8c42;
+}
+
+
+.button-group {
+    /* flex gap-3 */
+    display: flex;
+    gap: 0.75rem; /* gap-3 */
+}
+
+.spin-btn {
+
+    flex-grow: 1;
+    padding-top: 0.75rem;
+    padding-bottom: 0.75rem;
+    border-radius: 0.75rem;
+    font-weight: 700;
+    color: white;
+    transition: all 0.2s ease;
+    border: none;
+    cursor: pointer;
+    background-image: linear-gradient(to right, #f06000, #ff8c42);
+}
+
+.spin-btn:hover {
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+    transform: scale(1.03);
+}
+
+.spin-btn.is-spinning {
+
+    background-image: none !important;
+    background-color: #FFAA81;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+.spin-btn.is-spinning:hover {
+    transform: none;
+    box-shadow: none;
+}
+
+
+.reset-btn {
+    padding: 0.75rem 1rem;
+    border-radius: 0.75rem;
+    font-weight: 700;
+    color: #f06000;
+    border: 2px solid #FFAA81;
+    background-color: white;
+    transition: all 0.2s ease;
+    cursor: pointer;
+}
+
+.reset-btn:hover {
+    background-color: #FFAA81e9;
+}
+
+.reset-btn.hidden {
+    display: none;
+}

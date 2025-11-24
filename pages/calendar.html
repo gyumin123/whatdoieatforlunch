@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <link rel="stylesheet" href="../css/common.css">
+    <link rel="stylesheet" href="../css/header.css">
+    <link rel="stylesheet" href="../css/calendar.css">
+    <link rel="stylesheet" href="../css/diary.css">
+    <link rel="stylesheet" href="../css/weather.css">
+    <link rel="stylesheet" href="../css/footer.css">
+    <script defer src="../js/weather.js"></script>
+    <script defer src="../js/calendar.js"></script>
+    <script defer src="../js/common.js"></script>
+    <title>식사 기록</title>
+</head>
+<body>
+<div id="header"></div>
+
+<!-- 📝 일기 작성/수정 모달 -->
+<div id="diaryModal" class="diary-modal" aria-hidden="true">
+    <div class="diary-modal-backdrop"></div>
+
+    <div class="diary-modal-dialog" role="dialog" aria-modal="true">
+        <header class="diary-modal-header">
+            <span class="diary-modal-title">일기 작성</span>
+            <span class="diary-modal-date" id="diaryModalDate">-</span>
+        </header>
+
+        <div class="diary-modal-body">
+            <label class="diary-label">
+                <textarea id="diaryModalContent" rows="6"></textarea>
+            </label>
+        </div>
+
+        <footer class="diary-modal-footer">
+            <button type="button" id="diaryCancelBtn" class="diary-btn ghost">
+                취소
+            </button>
+            <button type="button" id="diaryDeleteBtn" class="diary-btn delete">
+                삭제
+            </button>
+            <button type="button" id="diarySaveBtn" class="diary-btn primary">
+                저장
+            </button>
+        </footer>
+    </div>
+</div>
+
+
+<main class="page-container">
+    <!-- 패널 토글 버튼 -->
+    <button id="weatherToggle" class="panel-toggle" type="button">
+        ☀️
+    </button>
+    <button id="diaryToggle" class="panel-toggle" type="button">
+        📓
+    </button>
+
+    <div class="calendar-layout">
+        <!-- 패널 -->
+        <aside id="weatherPanel" class="weather-panel side-panel">
+            <!--오늘 날씨 & 주간 날씨 탭 박스-->
+            <section class="weather-panel-inner">
+                <!--탭 버튼-->
+                <input type="radio"
+                       name="weatherTab"
+                       id="weatherTabToday"
+                       class="weather-tab-input"
+                       checked>
+
+                <input type="radio"
+                       name="weatherTab"
+                       id="weatherTabWeek"
+                       class="weather-tab-input">
+
+                <!--오늘 날씨 & 주간 날씨 왔다갔다-->
+                <div class="weather-tab-header">
+                    <label for="weatherTabToday"
+                           class="weather-tab-button">
+                        오늘 날씨
+                    </label>
+                    <label for="weatherTabWeek"
+                           class="weather-tab-button">
+                        주간 날씨
+                    </label>
+                </div>
+
+                <!--탭 내용-->
+                <div class="weather-tab-body">
+                    <!--오늘 날씨 카드-->
+                    <section id="todayWeather" class="today-weather weather-tab-panel weather-tab-today">
+                        <div class="weather-today-top">
+                            <div class="weather-location">
+                                <span class="weather-location-name" id="wpLocation">대구</span>
+                            </div>
+                            <div class="weather-condition-main" id="wpConditionMain">-</div>
+                        </div>
+                        <div class="weather-temp-main" id="wpTempNow">--°</div>
+                        <div class="weather-today-bottom">
+                            <div class="weather-feels" id="wpFeels">체감온도 --°</div>
+                            <div class="weather-range" id="wpRange">↑ --° / ↓ --°</div>
+                        </div>
+                    </section>
+
+                    <!--주간 날씨 리스트-->
+                    <section class="weather-tab-panel weather-tab-week">
+                        <div class="weather-week">
+                            <div class="weather-week-row weather-week-header">
+                                <span class="w-col-day">요일</span>
+                                <span class="w-col-rain">강수</span>
+                                <span class="w-col-icon">상태</span>
+                                <span class="w-col-temp">최고 / 최저</span>
+                            </div>
+                            <div class="weather-week-body" id="wpWeekBody"></div>
+                        </div>
+                    </section>
+                </div>
+            </section>
+
+
+            <!--음식 추천-->
+            <section class="food-panel">
+                <div class="food-title">오늘의 추천 메뉴</div>
+                <div class="food-desc" id="wpFoodText">
+                    날씨 정보를 불러오는 중입니다.
+                </div>
+            </section>
+
+            <section class="journal-panel">
+                <div class="journal-header">
+                    <span class="journal-title">지금 당장 먹고 싶은 것</span>
+                    <span class="journal-sub">최대 7개까지 저장됩니다</span>
+                </div>
+
+                <!-- 입력 + 추가 버튼 -->
+                <div class="wish-form">
+                    <input
+                            id="wishInput"
+                            type="text"
+                            placeholder="예: 우동, 치킨, 초밥…"
+                    />
+                    <button id="wishAddBtn" type="button" class="journal-btn primary">
+                        추가
+                    </button>
+                </div>
+
+                <!-- 저장된 음식 리스트 -->
+                <div class="wish-list" id="wishList"></div>
+            </section>
+
+
+        </aside>
+
+        <!-- 일기 전용 패널 (새로 추가) -->
+        <aside id="diaryPanel" class="side-panel diary-panel">
+            <section class="diary-panel-inner">
+                <div class="journal-header">
+                    <span class="journal-title">오늘의 식사일기</span>
+                    <span class="journal-sub"></span>
+                </div>
+
+                <!-- 나중에 모달 띄울 버튼 -->
+                <button id="diaryWriteBtn" class="journal-btn write" type="button">
+                    작성하기
+                </button>
+
+                <!-- 저장된 일기 목록 (간단 리스트, 나중에 아코디언으로 바꿔도 됨) -->
+                <div class="diary-list" id="diaryList"></div>
+            </section>
+        </aside>
+
+        <div id="calendar">
+            <div class="calendar-container">
+                <div class="calendar-header">
+                    <button class="button prevBtn" type="button">이전</button>
+                    <span class="currentMonth">11월</span>
+                    <button class="button nextBtn" type="button">다음</button>
+                </div>
+                <div class="weekday">
+                    <div class="day">일</div>
+                    <div class="day">월</div>
+                    <div class="day">화</div>
+                    <div class="day">수</div>
+                    <div class="day">목</div>
+                    <div class="day">금</div>
+                    <div class="day">토</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</main>
+
+<div id="footer"></div>
+</body>
+</html>

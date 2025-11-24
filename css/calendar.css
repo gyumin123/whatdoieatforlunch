@@ -1,0 +1,168 @@
+.page-container {
+    display: flex;
+    justify-content: center;
+    padding: 2rem;
+}
+
+
+.calendar-layout {
+    align-items: flex-start;
+    display: flex;
+    position: relative;
+    justify-content: center;
+    gap: 2rem;
+}
+
+/*전체 캘린더 영역*/
+#calendar {
+    min-height: calc(100vh - 10rem);
+    display: flex;
+    font: inherit;
+    justify-content: center;
+    margin-top: 4.5rem;
+    padding: 2.5rem;
+}
+/*캘린더 영역*/
+#calendar > .calendar-container {
+    width: 45rem;
+    background-color: #ffffff;
+    border-radius: 1.5rem;
+    box-shadow: 0 0.5rem 1.5rem #eaeaea10;
+    padding: 2rem 2rem;
+    color: #555555;
+}
+
+/*캘린더 헤더(이전달 버튼, 현재월, 다음달 버튼)*/
+#calendar > .calendar-container > .calendar-header {
+    align-items: center;
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+#calendar > .calendar-container > .calendar-header > .currentMonth {
+    font-size: 1.5rem;
+    font-weight: 600;
+}
+
+#calendar > .calendar-container > .calendar-header > .button {
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    color: #c2c2c7;
+}
+
+/*요일 줄*/
+#calendar > .calendar-container > .weekday {
+    color: #c2c2c7;
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    font-size: 0.85rem;
+    margin-bottom: 0.75rem;
+    text-align: center;
+}
+
+/*요일*/
+#calendar > .calendar-container > .weekday > .day {
+    line-height: 1.3rem;
+}
+
+
+/*========= JS로 만들어지는 영역 기준 =========*/
+/*날짜 그리드 컨테이너*/
+.calendar-grid {
+    border-top: 0.0625rem solid #eaeaea;
+    border-left: 0.0625rem solid #eaeaea;
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    row-gap: 0;
+    column-gap: 0;
+    font-size: 0.8rem;
+    place-items: center;
+}
+
+/*날짜 셀 하나 래퍼*/
+.date-cell {
+    height: 5.5rem;
+    width: 5.5rem;
+    border-right: 0.0625rem solid #eaeaea;
+    border-bottom: 0.0625rem solid #eaeaea;
+    position: relative;
+}
+
+/*클릭 영역 버튼*/
+.date-button {
+    width: 100%;
+    height: 100%;
+    border: none;
+    background-color: transparent;
+    cursor: pointer;
+    margin: 0;
+    padding: 0;
+}
+
+/*숫자 텍스트*/
+.date-number {
+    display: block;
+    z-index: 1;
+}
+
+/*이번 달 날짜*/
+.date-cell.current .date-number {
+    color: #555555;
+}
+
+/*이전/다음 달 날짜 (현재 달에 나오는 거)*/
+.date-cell.other .date-number {
+    color: #c2c2c7;
+    opacity: 0.4;
+}
+
+/*'오늘' 표시*/
+.date-cell.today .date-number {
+    color: #ff9361;
+}
+
+/*선택한 날짜*/
+.date-cell.selected::before {
+    width: 1.5rem;
+    height: 1.5rem;
+    border-radius: 0.5rem;
+    box-sizing: border-box;
+    color: #ff9361;
+    content: "★";
+    position: absolute;
+}
+
+/*패널 토글 버튼*/
+.panel-toggle {
+    left: 1rem;
+    border: 0.06rem solid #ff9361;
+    border-radius: 999rem;
+    background-color: #ff9361;
+    cursor: pointer;
+    font-size: 0.85rem;
+    padding: 0.5rem 0.65rem;
+    position: fixed;
+    transform: translateY(-50%);
+    z-index: 9;
+
+    /*버튼 부드럽게 움직이기*/
+    transition: left 300ms ease;
+}
+
+#weatherToggle {
+    background-color: #8fd3ff;
+    border: #8fd3ff;
+    top: 9rem;
+}
+
+#diaryToggle {
+    top: 12rem;
+}
+
+/* 패널 열렸을 때 토글 위치 살짝 오른쪽으로 */
+.panel-toggle.open {
+    left: 26rem;
+}

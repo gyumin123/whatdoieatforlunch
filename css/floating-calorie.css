@@ -1,0 +1,46 @@
+
+.floating-calorie-btn {
+    position: fixed;
+    bottom: 12rem;
+    right: 3.3rem;
+    background-color: #ff922b;
+    border: none;
+    border-radius: 50%;
+    width: 4.75rem;
+    height: 4.75rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 0.25rem 0.75rem rgba(0, 0, 0, 0.25);
+    z-index: 998;
+    transition: background 0.3s ease, transform 0.2s ease;
+    overflow: visible;
+}
+
+
+.floating-calorie-btn:hover {
+    background-color: #f76707;
+    transform: scale(1.08);
+}
+
+
+.floating-calorie-btn img {
+    width: 2.8rem;
+    height: 2.8rem;
+    object-fit: contain;
+    pointer-events: none;
+}
+
+
+.floating-calorie-btn::before {
+    content: "";
+    position: absolute;
+    top: -0.5rem;
+    left: -0.5rem;
+    width: 5.75rem;
+    height: 5.75rem;
+    border-radius: 50%;
+    background: transparent;
+    pointer-events: none;
+}

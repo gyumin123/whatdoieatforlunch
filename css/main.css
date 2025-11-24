@@ -1,0 +1,422 @@
+.main {
+    padding: 4rem 1.75rem;
+    max-width: 80rem;
+    margin: 0 auto;
+}
+.card img {
+    object-fit: cover;
+}
+.no-diary {
+    text-align: center;
+}
+
+.banner {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    max-height: 24rem;
+    overflow: hidden;
+    border-radius: 0 0 0.75rem 0.75rem;
+    background: #000;
+}
+
+.slide-container {
+    display: flex;
+    height: 100%;
+    transition: transform 0.8s ease-in-out;
+}
+
+.slide {
+    flex: 0 0 100%;
+    height: 100%;
+}
+
+.slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+}
+
+.section {
+    padding: 1.5rem 1.5rem;
+    border-top: 0.25rem solid #f4f4f4;
+}
+
+.section-title {
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 0.8rem;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+.section-title .icon {
+    width: 2rem;
+    height: 2rem;
+    line-height: 1;
+}
+.section-title .new {
+    width: 2rem;
+    height: 2rem;
+    line-height: 1;
+    margin-top: -1rem;
+}
+
+.location-list {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    padding: 0.25rem;
+}
+
+.location-list button {
+    width: 7.5rem;
+    height: 7.5rem;
+    border-radius: 50%;
+    flex-shrink: 0;
+    border: none;
+    color: #fff;
+    font-size: 0.8rem;
+    font-weight: 500;
+    transition: 0.2s;
+    position: relative;
+}
+
+.location-list button.one {
+    background: url("../images/quick/quick1.png");
+    background-size: cover;
+    background-position: center;
+}
+.location-list button.two {
+    background: url("../images/quick/quick2.png");
+    background-size: cover;
+    background-position: center;
+}
+.location-list button.three {
+    background: url("../images/quick/quick3.png");
+    background-size: cover;
+    background-position: center;
+}
+.location-list button.four {
+    background: url("../images/quick/quick4.png");
+    background-size: cover;
+    background-position: center;
+}
+.location-list button.five {
+    background: url("../images/quick/quick5.png");
+    background-size: cover;
+    background-position: center;
+}
+.location-list button.six {
+    background: url("../images/quick/quick6.png");
+    background-size: cover;
+    background-position: center;
+}
+.location-list button.seven {
+    background: url("../images/quick/quick7.png");
+    background-size: cover;
+    background-position: center;
+}
+
+.location-list button:hover {
+    transform: scale(1.05);
+}
+
+.location-list .button::after {
+    content: "준비 중입니다";
+    position: absolute;
+    bottom: -1.2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 0.7rem;
+    color: #777;
+    opacity: 0;
+    transition: opacity 0.25s ease;
+    pointer-events: none;
+    white-space: nowrap;
+}
+
+.location-list .button:hover::after {
+    opacity: 1;
+}
+
+.location-list button.ready::after {
+    content: none;
+}
+
+.card-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.25rem;
+}
+
+.news .tab-content .card-grid {
+    gap: 0.9rem;
+}
+
+.card {
+    position: relative;
+    flex: 1 1 calc(25% - 1rem);
+    border-radius: 0.6rem;
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+    box-shadow: 0 0.15rem 0.35rem rgba(0, 0, 0, 0.08);
+}
+
+.card:hover {
+    transform: translateY(-0.3rem);
+}
+
+.postit-card {
+    width: 16rem;
+    min-width: 16rem;
+    height: 16rem;
+    border-radius: 0.7rem;
+    padding: 1rem;
+    position: relative;
+    flex: 0 0 16rem !important;
+    display: flex;
+    align-items: flex-start;
+    justify-content: flex-start;
+    overflow: hidden;
+    cursor: pointer;
+}
+
+.postit-card .postit-content {
+    position: relative;
+    z-index: 2;
+}
+
+.postit-card .postit-content h4 {
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    color: #333;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.postit-card .postit-content p {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: #444;
+    line-height: 1.4;
+    display: -webkit-box;
+    -webkit-line-clamp: 8;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.postit-card::after {
+    content: "";
+    position: absolute;
+    right: 0.4rem;
+    bottom: 0.4rem;
+    width: 2.2rem;
+    height: 2.2rem;
+    background-image: url('../images/main/memo-icon.png');
+    background-size: contain;
+    background-repeat: no-repeat;
+    opacity: 0.3;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.card-btns {
+    position: absolute;
+    top: 0.55rem;
+    right: 0.55rem;
+    display: flex;
+    gap: 6px;
+    z-index: 5;
+}
+
+.card-btns button {
+    background: rgba(0,0,0,0.08);
+    border: none;
+    width: 1.45rem;
+    height: 1.45rem;
+    color: #444;
+    border-radius: 50%;
+    font-size: 0.9rem;
+    font-weight: 700;
+    line-height: 1.45rem;
+    text-align: center;
+    cursor: pointer;
+    opacity: 0;
+    transition: opacity .25s ease, background .25s ease, transform .25s ease;
+}
+
+.postit-card:hover .card-btns button {
+    opacity: 1;
+}
+
+.card-btns button:hover {
+    background: rgba(0,0,0,0.2);
+    transform: scale(1.12);
+    color: #fff;
+}
+
+.theme-best {
+    background: #fff;
+    padding: 1.5rem 1.5rem;
+}
+
+.theme-best .card-grid {
+    margin-top: 0.8rem;
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 2.5rem;
+    padding: 0.5rem 0 0.75rem;
+    overflow-x: auto;
+}
+
+.theme-best .card-grid::-webkit-scrollbar {
+    display: none;
+}
+
+.theme-best .card {
+    flex: 0 0 16rem;
+    min-width: 16rem;
+    scroll-snap-align: start;
+    border-radius: 0.7rem;
+    box-shadow: 0 0.2rem 0.6rem rgba(0, 0, 0, 0.08);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.theme-best .card:hover {
+    transform: translateY(-0.35rem);
+    box-shadow: 0 0.4rem 0.8rem rgba(0, 0, 0, 0.12);
+}
+
+.theme-best .card img {
+    height: 14rem;
+    object-fit: cover;
+    border-radius: 0.7rem;
+}
+
+.theme-best .card .info {
+    bottom: 0.8rem;
+    left: 0.8rem;
+    right: 0.8rem;
+}
+
+.theme-best .card .info h4 {
+    font-size: 0.9rem;
+    margin-bottom: 0.2rem;
+}
+
+.theme-best .card .info p {
+    font-size: 0.75rem;
+}
+
+.news {
+    background: #fff;
+    padding: 1.5rem 1.5rem;
+    border-radius: 0.5rem;
+    box-shadow: 0 0.1rem 0.3rem rgba(0, 0, 0, 0.05);
+}
+
+.tab-wrap {
+    border-radius: 0.5rem;
+    overflow: hidden;
+    background: #fff;
+}
+
+.tab-header {
+    display: flex;
+    border-bottom: 0.05rem solid #eee;
+}
+
+.tab-btn {
+    flex: 1;
+    padding: 0.75rem 0;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #555;
+    background: #f9f9f9;
+    border: none;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.tab-btn:hover {
+    background: #f2f2f2;
+}
+
+.tab-btn.active {
+    background: #fff;
+    color: #f06000;
+    border-bottom: 0.15rem solid #f06000;
+}
+
+.tab-content {
+    padding: 0.8rem 0.8rem 1.2rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+
+.tab-content::-webkit-scrollbar {
+    display: none;
+}
+
+.store-view {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.25rem;
+    position: relative;
+    border-radius: 0.6rem;
+    padding: 1rem;
+    background: #fff;
+}
+
+.store-img img {
+    width: 10rem;
+    height: 10rem;
+    object-fit: cover;
+    border-radius: 0.6rem;
+}
+
+.store-info {
+    flex: 1;
+}
+
+.store-info h4 {
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 0.4rem;
+    color: #222;
+}
+
+.store-info p {
+    font-size: 0.8rem;
+    line-height: 1.4;
+    color: #555;
+}
+
+.next-btn {
+    position: absolute;
+    right: 0.75rem;
+    top: 50%;
+    transform: translateY(-50%);
+    border: none;
+    background: #333;
+    color: #fff;
+    font-size: 1.2rem;
+    border-radius: 50%;
+    width: 2rem;
+    height: 2rem;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.next-btn:hover {
+    background: #555;
+}

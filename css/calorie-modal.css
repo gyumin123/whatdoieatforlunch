@@ -1,0 +1,265 @@
+.calorie-modal {
+    display: none;
+    position: fixed;
+    top: 18rem;
+    right: 10rem;
+    width: 22rem;
+    justify-content: flex-end;
+    align-items: flex-start;
+    background: transparent;
+    z-index: 9999;
+    font-family: 'Pretendard', 'Noto Sans KR', sans-serif;
+    font-size: 0.9rem;
+    pointer-events: auto;
+    overflow: visible;
+}
+
+.calorie-modal.show {
+    display: flex !important;
+    pointer-events: auto;
+}
+
+.modal-overlay {
+    display: none !important;
+}
+
+
+.calorie-modal .modal-content {
+    position: relative;
+    z-index: 1;
+    background: #ffffff;
+    box-shadow: 0 0.25rem 1.125rem rgba(0, 0, 0, 0.15);
+    padding: 1.5rem;
+    border-radius: 1rem;
+    width: 100%;
+    max-height: 55vh;
+
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+
+    animation: fadeInModal 0.25s ease;
+    scrollbar-width: none;
+    pointer-events: auto;
+}
+
+.calorie-modal .modal-content::-webkit-scrollbar {
+    display: none;
+}
+
+
+.modal-top-area {
+    flex: 0 0 auto;
+    margin-bottom: 1rem;
+}
+
+
+.modal-scroll-area {
+    flex: 1;
+    overflow-y: auto;
+    padding-right: 0.3rem;
+
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+.modal-scroll-area::-webkit-scrollbar {
+    display: none;
+}
+
+
+.modal-close {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    border: none;
+    background: none;
+    font-size: 1.3rem;
+    color: #666;
+    cursor: pointer;
+    transition: color 0.2s ease;
+}
+
+.modal-close:hover {
+    color: #000;
+}
+
+@keyframes fadeInModal {
+    from {
+        opacity: 0;
+        transform: translateY(-0.4rem);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.calorie-modal h2 {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #333;
+    text-align: left;
+    margin-bottom: 1rem;
+}
+
+.search-box {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+}
+
+.search-box input {
+    flex: 1;
+    height: 2.4rem;
+    border: 0.0625rem solid #ddd;
+    border-radius: 0.4rem;
+    padding: 0.6rem 1rem;
+    font-size: 0.9rem;
+    transition: border-color 0.2s ease;
+}
+
+.search-box input:focus {
+    outline: none;
+    border-color: #ff7a00;
+}
+
+.search-box button {
+    background-color: #ff7a00;
+    color: #fff;
+    border: none;
+    height: 2.4rem;
+    line-height: 1;
+    border-radius: 0.4rem;
+    padding: 0 1rem;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: background-color 0.25s ease;
+}
+
+.search-box button:hover {
+    background-color: #e86c00;
+}
+
+.search-history {
+    margin-bottom: 0.5rem;
+}
+
+.search-history h3 {
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    color: #444;
+}
+
+.search-history ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+}
+
+.search-history li {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    background: #f4f4f4;
+    border: 0.0625rem solid #e5e5e5;
+    border-radius: 1.4rem;
+    padding: 0.35rem 0.7rem;
+    font-size: 0.8rem;
+    color: #555;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.search-history li:hover {
+    background: #fff3e5;
+    border-color: #ff7a00;
+    color: #333;
+}
+
+.search-history span {
+    font-weight: 500;
+}
+
+.search-history button {
+    border: none;
+    background: none;
+    color: #aaa;
+    font-size: 0.85rem;
+    cursor: pointer;
+    line-height: 1;
+    transition: color 0.2s ease;
+}
+
+.search-history button:hover {
+    color: #ff7a00;
+}
+
+
+#resultArea {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+}
+
+.food-card {
+    background: #fcfcfc;
+    border: 0.0625rem solid #e2e2e2;
+    border-radius: 0.6rem;
+    padding: 0.75rem 0.9rem;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    transition: box-shadow 0.2s ease, background 0.2s ease;
+    font-size: 0.82rem;
+    line-height: 1.4;
+}
+
+#calorieModalTitle {
+    text-align: center;
+    margin-left: -3rem;
+}
+
+.food-card:hover {
+    background: #ffffff;
+    box-shadow: 0 0.25rem 0.75rem rgba(0, 0, 0, 0.08);
+}
+
+.food-card strong {
+    font-size: 0.88rem;
+    font-weight: 500;
+    color: #222;
+    margin-bottom: 0.25rem;
+    flex-basis: 100%;
+}
+
+.food-card p {
+    margin: 0;
+    color: #555;
+    margin-right: 0.6rem;
+}
+
+.food-card b {
+    color: #ff7a00;
+    font-weight: 600;
+}
+
+.food-card .date {
+    font-size: 0.75rem;
+    color: #999;
+}
+
+.input-error::placeholder {
+    color: #f44336 !important;
+    opacity: 1;
+}
+
+html, body {
+    overflow: auto !important;
+}

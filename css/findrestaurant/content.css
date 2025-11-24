@@ -1,0 +1,213 @@
+#shop{
+    transform: translateY(-5rem);
+    width: 80%;
+    background-color: #fff;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    margin-top: 1rem;
+    border-radius: 5px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 0.15rem 0.35rem rgba(0, 0, 0, 0.08);
+
+}
+#shop .title {
+    background-color: #eaeaea;
+    padding: 2rem 2rem;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #737373;
+}
+#shop .now {
+    position: absolute;
+    right: 2rem;
+    top: 1.5rem;
+    background-color: #ffffff;
+    border: 1px solid #ebebeb;
+    border-radius: 12px;
+    padding: 12px 24px;
+    font-size: 1rem;
+    font-weight: 600;
+    color: #333;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    transition: all 0.2s
+    ease-in-out;
+    cursor: pointer;
+}
+#shop .now::before {
+    content: "";
+    background-image: url(../../images/icon.png);
+    width: 16px;
+    height: 16px;
+    background-size: contain;
+    background-repeat: no-repeat;
+    display: inline-block;
+}
+/*매장 이미지 및 옆에 들어가는 설명부분 2열로 정렬 */
+#shop .image {
+    width: 10rem;
+    aspect-ratio: 1/1;
+    border-radius: 5px;
+}
+#shop .shop-list {
+    padding: 1.5rem 1.4rem;
+    font-size: 1.2rem;
+    font-weight: 700;
+}
+#shop .option-list {
+    display: flex;
+    flex-direction: row;
+    gap: 0.5rem;
+    padding: 0 2rem 2rem 1rem;
+}
+#shop .option-list .item{
+    border: #eaeaea solid 1px;
+    border-radius: 2rem;
+    padding: 0.5rem 1rem;
+}
+#shop .store-list {
+
+    display: grid; /* flex를 grid로 변경 */
+    grid-template-columns: 1fr 1fr; /* 1:1 비율의 2개 열 생성 */
+    gap: 1rem; /* 아이템 사이의 간격 */
+    padding: 2rem 2rem;
+    cursor: pointer;
+}
+
+#shop .store-list > .no-result {
+    font-weight: 500;
+    font-size: 1.2rem;
+    padding-bottom: 12rem;
+}
+#shop .store-list >.warn {
+    grid-column: 1 / -1;
+    padding: 16px 20px;
+    border-radius: 8px;
+    list-style-type: none;
+    color: #5d4c15;
+    font-size: 14px;
+    line-height: 1.6;
+
+}
+#shop .store-list >.warn .highlight-none {
+    color: #D9534F;
+    font-weight: bold;
+}
+
+#shop .store-list >.warn .highlight-lazy {
+    color: #5BC0DE;
+    font-weight: bold;
+}
+
+#shop .store-list >.warn .highlight-hungry {
+    color: #5CB85C;
+    font-weight: bold;
+}
+#shop .store-list >.warn .lunch {
+    color: tomato;
+    font-weight: bold;
+
+}
+#shop .store-list > .loading {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2rem;
+    grid-column: 1 / -1;
+}
+@keyframes anim {
+    from {
+        transform: rotateZ(0deg);
+    }
+    to {
+        transform: rotateZ(360deg);
+    }
+}
+
+#shop .store-list > .loading > .image {
+    width: 20rem;
+    height: 19rem;
+    animation: anim 2s linear infinite;
+}
+#shop .store-list > .loading >.caption {
+    align-self: center;
+    color: tomato;
+    font-weight: bold;
+}
+
+@keyframes loading-dots {
+    0% { content: "."; }
+    33% { content: ".."; }
+    66% { content: "..."; }
+    100% { content: "."; }
+}
+#shop .store-list > .loading > .caption::after {
+    content: ".";
+    animation: loading-dots 1.5s steps(1) infinite;
+}
+
+#shop .store .store-wrapper{
+    margin-bottom: 1rem;
+    display: flex;
+    flex-direction: row;
+
+}
+#shop .store .store-wrapper:hover{
+    background-color: #F7F7F7;
+    border-radius: 0.4rem;
+}
+
+
+#shop .store-info {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-left: 2rem;
+    gap: 0.5rem;
+
+
+}
+#shop .store-info .firstLine{
+    margin-bottom: 0.5rem;
+}
+#shop .store-info .firstLine .name {
+    font-size: 1.2rem;
+    font-weight: 600;
+}
+#shop .store-info .firstLine .km {
+    font-weight: 700;
+    font-size: 0.9rem;
+    color: #4D4D4D;
+}
+#shop .store-info .address{
+    font-weight: 500;
+    font-size: 0.9rem;
+    color: rgb(139,144,144);
+}
+#shop .store-info .time {
+    font-weight: 400;
+    font-size: 0.9rem;
+    color: rgb(139,144,144);
+}
+#shop .store-info .menu {
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: #4D4D4D;
+}
+#shop .store-info .tag-area{
+    display: flex;
+    font-size: 0.7rem;
+    font-weight: 400;
+    padding-top: 0.4rem;
+    padding-left: 0.1rem;
+    gap: 0.4rem;
+}
+#shop .store-info .tag{
+    border-radius: 3px;
+    padding: 0.2rem;
+    background-color: #eaeaea;
+}

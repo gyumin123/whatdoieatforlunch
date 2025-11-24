@@ -1,0 +1,36 @@
+/*기본 구조 (전체 슬림화) */
+.main {
+    padding: 4rem 1.75rem;
+    max-width: 80rem;
+    margin: 0 auto;
+}
+
+/* 배너 이미지 슬라이드 */
+.banner {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    max-height: 36rem;
+    overflow: hidden;
+    border-radius: 0 0 0.75rem 0.75rem;
+    background: #000;
+}
+
+.slide-container {
+    display: flex;
+    height: 100%;
+    transition: transform 0.8s ease-in-out;
+}
+
+.slide {
+    flex: 0 0 100%;
+    height: 100%;
+}
+
+.slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+}

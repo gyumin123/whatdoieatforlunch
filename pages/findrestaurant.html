@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>brunch -점메추</title>
+    <link href="../images/favicon.png" rel="icon" >
+    <!-- 공통 스타일 -->
+    <link rel="stylesheet" href="../css/common.css" />
+    <link rel="stylesheet" href="../css/header.css" />
+    <link rel="stylesheet" href="../css/footer.css" />
+    <link rel="stylesheet" href="../css/floating.css" />
+    <link rel="stylesheet" href="../css/floating-calorie.css">
+    <link rel="stylesheet" href="../css/calorie-modal.css">
+    <link rel="stylesheet" href="../css/findrestaurant/findrestaurant.css"/>
+    <link rel="stylesheet" href="../css/findrestaurant/roulette.css">
+    <script defer src="../js/findrestaurant/roulette.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <!--<script src="https://cdn.tailwindcss.com"></script>-->
+    <!-- 공통 스크립트 -->
+    <script src="https://cdn.jsdelivr.net/npm/interactjs/dist/interact.min.js"></script>
+    <script defer src="../js/common.js"></script>
+    <script defer src="../js/floating.js"></script>
+    <script defer src="../js/floating-calorie.js"></script>
+    <script defer src="../js/calorie-modal.js"></script>
+    <!-- 페이지 전용 스크립트 -->
+    <script defer src="../js/auth.js"></script>
+
+    <script defer src="../js/findrestaurant/geolocation.js"></script>
+    <script defer src="../js/findrestaurant/search.js"></script>
+    <script defer src="../js/findrestaurant/geocoder.js"></script>
+    <script defer src="../js/findrestaurant/store.js"></script>
+    <script defer src="../js/findrestaurant/car.js"></script>
+    <script defer src="../js/findrestaurant/banner.js"></script>
+
+</head>
+
+<body>
+<div id="header"></div>
+<main class="main">
+    <section class="banner">
+        <div class="slide-container">
+            <div class="slide active"><img src="../images/main/sample2.jpg" alt="배너 1" draggable="false"></div>
+            <div class="slide"><img src="../images/main/sample3.jpg" alt="배너 2" draggable="false"></div>
+            <div class="slide"><img src="../images/main/sample4.jpg" alt="배너 3" draggable="false"></div>
+        </div>
+    </section>
+</main>
+<div id="search">
+    <form action="" id="searchForm">
+        <label for="menu">
+            <span>음식 메뉴</span>
+            <select name="menu" id="menu" required>
+                <option value="" selected disabled>메뉴를 선택해주세요</option>
+                <option value="한식">한식</option>
+                <option value="일식">일식</option>
+                <option value="중식">중식</option>
+                <option value="양식">양식</option>
+                <option value="">상관없음</option>
+            </select>
+        </label>
+
+        <label for="region">
+            <span>지역 (대구) </span>
+            <select name="region" id="region" required>
+                <option value="중구" >중구</option>
+            </select>
+        </label>
+
+        <label for="dong">
+            <span>상세 주소(동) </span>
+            <select required name="dong" id="dong">
+                <option value="" selected disabled>상세 동을 선택해주세요</option>
+                <optgroup label="중구">
+                    <option value="계산동">계산동</option> <!-- 7개-->
+                    <option value="공평동">공평동</option>
+                    <option value="남산동">남산동</option>
+                    <option value="남성로">남성로</option>
+                    <option value="남일동">남일동</option>
+                    <option value="대봉동">대봉동</option>
+                    <option value="덕산동">덕산동</option>
+                    <option value="동산동">동산동</option>
+                    <option value="동성로">동성로</option>
+                    <option value="동인동">동인동</option>
+                    <option value="봉산동">봉산동</option>
+                    <option value="북성로">북성로</option>
+                    <option value="삼덕동">삼덕동</option>
+                    <option value="서성로">서성로</option>
+                    <option value="종로">종로</option>
+                    <option value="향촌동">향촌동</option>
+                </optgroup>
+            </select>
+        </label>
+
+     <!--   <label for="people">
+            <span>인원수</span>
+            <select name="people" id="people" required>
+                <option value="" selected disabled>인원수를 선택해주세요</option>
+                <option value="1">1명</option>
+                <option value="2">2명</option>
+                <option value="3">3명</option>
+                <option value="4">4명 이상</option>
+            </select>
+        </label>
+
+        <label for="date">
+            <span>날짜</span>
+            <input type="date" name="date" id="date" required>
+        </label>-->
+        <div class="degree">
+            <label for="laziness">
+                <span class="custom-text">귀찮음 정도 (낮음 - 높음)</span>
+                <div class="range-wrapper">
+                    <div class="range-progress" id="laziness-progress"></div>
+                    <input type="range" name="laziness" id="laziness" min="1" max="100" value="50" list="laziness-marks">
+                </div>
+                <datalist id="laziness-marks">
+                    <option value="1" label="낮음(0)" class="caption"></option>
+                    <option value="3" label="보통(50)" class="caption"></option>
+                    <option value="5" label="높음(100)" class="caption"></option>
+                </datalist>
+            </label>
+            <label for="hunger">
+                <span class="custom-text">배고픔 정도 (적음 - 많음)</span>
+                <div class="range-wrapper">
+                    <div class="range-progress" id="hunger-progress"></div>
+                    <input type="range" name="hunger" id="hunger" min="1" max="100" value="50" list="hunger-marks">
+                </div>
+                <datalist id="hunger-marks">
+                    <option value="1" label="적음(0)" class="caption"></option>
+                    <option value="3" label="보통(50)" class="caption"></option>
+                    <option value="5" label="많음(100)" class="caption"></option>
+                </datalist>
+            </label>
+        </div>
+        <div class="button-container">
+            <button type="submit" class="button">검색하기</button>
+        </div>
+    </form>
+</div>
+<div id="reservation">
+    <div id="shop">
+        <div class="title">
+            매장목록
+        </div>
+   <!--     <div class="now">
+            현재위치
+        </div>-->
+        <ul class="store-list">
+            <li class="warn">
+                검색 조건에 맞춰 검색하기를 먼저 눌러주세요
+                '<span class="highlight-none">상관없음</span>'을 선택하면 모든 메뉴가 나옵니다.
+                '<span class="highlight-lazy">귀찮음정도</span>'와 '<span class="highlight-hungry">배고픔정도</span>'가 높을수록 가까운 매장을 추천합니다.
+                <br>
+                주의사항: '<span class="highlight-lazy">귀찮음정도</span>'와 '<span class="highlight-hungry">배고픔정도</span>'의 합이 100이 넘으면 결과가 잘 나오지않습니다.
+                <br>
+                검색후엔 '<span class="lunch">점메추</span>'가 가능합니다.
+            </li>
+        </ul>
+    </div>
+    <button id="open-roulette-btn" class="open-btn hidden">
+        🍽️ 점심 메뉴 추천받기
+    </button>
+    <div id="roulette-modal" class="modal-over ">
+        <div class="modal-content">
+
+            <button id="close-roulette-btn" class="close-btn close-icon"></button>
+
+            <h2 class="modal-title clip-text-gradient">
+                오늘의 점심은? 🎯
+            </h2>
+
+            <div class="wheel-area">
+
+                <div id="roulette-wheel" class="roulette-container">
+                    <svg viewBox="0 0 100 100" class="roulette-svg"></svg>
+                </div>
+
+                <div class="indicator-center">
+                    <div class="indicator-inner">
+                        <span class="indicator-emoji">🎲</span>
+                    </div>
+                </div>
+
+                <div class="pointer">
+                    <div class="pointer-triangle"></div>
+                </div>
+            </div>
+
+            <div id="result-display" class="result-display hidden animate-bounce-custom">
+                <p class="result-caption">오늘의 추천 메뉴는</p>
+                <p id="result-text" class="result-text"></p>
+                <p id="result-menu" class="result-menu"></p>
+            </div>
+
+            <div class="button-group">
+                <button id="spin-roulette-btn" class="spin-btn">
+                    룰렛 돌리기 🎰
+                </button>
+                <button id="reset-roulette-btn" class="reset-btn">
+                    다시
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="car hidden">
+    <div class="title ">혹시 주차가 필요한가요?</div>
+    <img src="../images/car.png" alt="자동차이미지" class="car-img">
+    <div class="parking">
+        <button class="button"><a href="../../whatdoieatforlunch/pages/parking.html">내 주변 주차장 조회하기</a></button>
+    </div>
+</div>
+<div id="footer"></div>
+<div id="floating"></div>
+<div id="calorie-floating"></div>
+<div id="calorieModalWrapper"></div>
+</body>
+</html>

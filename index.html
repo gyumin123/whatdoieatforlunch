@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8" />
+    <title>brunch - 오늘 뭐 먹지?</title>
+    <link href="./images/favicon.png" rel="icon" >
+    <!-- 공통 -->
+    <link rel="stylesheet" href="css/common.css">
+    <link rel="stylesheet" href="css/floating.css">
+    <link rel="stylesheet" href="css/floating-calorie.css">
+    <script src="https://cdn.jsdelivr.net/npm/animejs@3.2.1/lib/anime.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/interactjs/dist/interact.min.js"></script>
+    <link rel="stylesheet" href="css/calorie-modal.css">
+    <!-- 개별 -->
+    <link rel="stylesheet" href="css/header.css">
+    <link rel="stylesheet" href="css/footer.css">
+    <link rel="stylesheet" href="css/main.css">
+    <script defer src="js/floating.js"></script>
+    <script defer src="js/floating-calorie.js"></script>
+    <script defer src="js/calorie-modal.js"></script>
+    <script defer src="js/main.js"></script>
+    <script defer src="js/common.js"></script>
+</head>
+
+<body>
+<div id="header"></div>
+
+<main class="main">
+    <section class="banner">
+        <div class="slide-container">
+            <div class="slide active"><img src="images/banner.jpg" alt="배너 1" draggable="false"></div>
+            <div class="slide"><img src="images/banner2.jpg" alt="배너 2" draggable="false"></div>
+            <div class="slide"><img src="images/banner3.jpg" alt="배너 3" draggable="false"></div>
+        </div>
+    </section>
+
+    <section class="section location">
+        <h2 class="section-title">
+            <img src="images/location.svg" alt="위치 아이콘" class="icon" draggable="false">
+            어디로 가시나요?
+        </h2>
+        <div class="location-list">
+            <button class="ready one">동인동</button>
+            <button class="two">봉산동</button>
+            <button class="three">삼덕동</button>
+            <button class="four">계산동</button>
+            <button class="five">남산동</button>
+            <button class="six">공평동</button>
+            <button class="seven">향촌동</button>
+        </div>
+    </section>
+
+    <section class="section theme-best">
+        <h2 class="section-title">
+            <img src="images/diary.png" alt="테마 아이콘" class="icon" draggable="false">
+            나의 식단일기
+        </h2>
+        <div class="theme-list card-grid"></div>
+    </section>
+
+    <section class="section news">
+        <h2 class="section-title">
+            <img src="images/new.svg" alt="뉴스 아이콘" class="icon new" draggable="false">
+            NEWS! 신규 제휴
+        </h2>
+
+        <div class="tab-wrap">
+            <div class="tab-header">
+                <button class="tab-btn active" data-type="food">오늘의 추천</button>
+                <button class="tab-btn" data-type="cafe">신규 제휴</button>
+            </div>
+
+            <div class="tab-content" id="newsList"></div>
+        </div>
+    </section>
+
+
+
+</main>
+
+<div id="footer"></div>
+<div id="floating"></div>
+<div id="calorie-floating"></div>
+<div id="calorieModalWrapper"></div>
+
+
+</body>
+</html>

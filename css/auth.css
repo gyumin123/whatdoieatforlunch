@@ -1,0 +1,253 @@
+/* ============================
+   페이지 전체 레이아웃
+============================ */
+.page-container {
+    padding-top: 2rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: calc(100vh - 8rem);
+    background: #fafafa;
+}
+
+
+/*티켓 전체 배경*/
+.auth-container {
+    position: relative;
+    width: 65rem;
+    height: 35rem;
+    background: url("../images/auth/form.png") center/contain no-repeat;
+    display: flex;
+    overflow: hidden;
+}
+
+
+/*L*/
+.auth-image {
+    flex: 0 0 30%;
+}
+
+.auth-image img#authBg {
+    display: none !important;
+}
+
+
+/* 제목/설명*/
+#authTitle,
+#authDesc {
+    position: absolute;
+    left: 3.75rem;
+    color: #fff;
+    margin: 0;
+    padding: 0;
+}
+
+#authTitle {
+    top: 8rem;
+    font-size: 1.8rem;
+    font-weight: 700;
+}
+
+
+/*R 영역*/
+.auth-form {
+    flex: 0 0 70%;
+    height: 100%;
+    padding: 0;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    transform: scale(0.97);
+    transform-origin: center center;
+
+    overflow: hidden;
+}
+
+/* 로그인*/
+.auth-form.login-mode {
+    justify-content: center;
+    align-items: center;
+    padding: 0;
+}
+
+/* 회원가입,프로필수정 폼 */
+.auth-form:has(form input:nth-of-type(2)),
+.auth-form:has(form input:nth-of-type(3)) {
+    justify-content: center;
+    align-items: center;
+    padding: 0;
+    transform: scale(0.96);
+}
+
+
+/* 폼 내부*/
+.auth-form form {
+    width: 80%;
+    max-width: 28rem;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    overflow: hidden;
+}
+
+
+/* INPUT */
+label {
+    width: 100%;
+    color: #fff;
+    font-weight: 600;
+    font-size: 0.78rem;
+    margin-bottom: 0.2rem;
+}
+
+input {
+    width: 100%;
+    padding: 0.5rem;
+    margin-bottom: 0.55rem;
+
+    border: 1px solid #ccc;
+    border-radius: 0.35rem;
+    background: #fff;
+    font-size: 0.82rem;
+}
+
+input:focus {
+    border-color: #aaa;
+    outline: none;
+    box-shadow: none;
+}
+
+
+/*해시태그*/
+#tagSection {
+    width: 100%;
+    margin-top: 0.2rem;
+}
+
+#tagInput {
+    width: 100%;
+    padding: 0.5rem;
+    margin-bottom: 0.4rem;
+
+    border: 1px solid #ccc;
+    border-radius: 0.35rem;
+    background: #fff;
+    font-size: 0.82rem;
+}
+
+#tagList {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem;
+    padding: 0;
+}
+
+#tagList li {
+    display: flex;
+    align-items: center;
+
+    background: lightpink;
+    color: #242424;
+
+    padding: 0.2rem 0.5rem;
+    border-radius: 1rem;
+    font-size: 0.72rem;
+}
+
+#tagList li span {
+    margin-left: 0.25rem;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+
+/*버튼*/
+.btn-submit {
+    width: 100%;
+    padding: 0.65rem;
+    margin-top: 0.3rem;
+
+    background: #222;
+    color: #fff;
+
+    border: none;
+    border-radius: 0.35rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.btn-submit:hover {
+    background: #444;
+}
+
+
+/*링크*/
+.auth-links {
+    margin-top: 0.3rem;
+    font-size: 0.75rem;
+    text-align: center;
+}
+
+.auth-links a {
+    color: #fff;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+/* 모든 메시지 요소 공통 정렬/스타일 */
+.msg,
+.error-text,
+#tagMessage,
+.form-status,
+#currentPasswordError,
+#newPasswordError {
+    width: 100%;
+    text-align: left;
+    font-size: 0.7rem;
+    line-height: 1.1;
+    margin-bottom: 0.3rem;
+}
+
+/* msg 기본 숨김 / 활성화 / 오류 색상 */
+.msg { display: none; }
+.msg.active { display: block; }
+.msg.error { color: lightpink; }
+
+/* 폼 상태 메시지(색/두께만 다름) */
+.form-status {
+    font-weight: 600;
+    font-size: 0.75rem;
+}
+/* 프로필 수정에서 동적으로 생성되는 에러메시지에도 동일한 스타일 적용 */
+.profile-mode .error-text {
+    display: none;
+}
+.profile-mode .error-text.active {
+    display: block;
+}
+
+
+
+/*해시태그 로딩 */
+.pending-tag {
+    display: flex;
+    align-items: center;
+    background: #ffd6e5;
+    color: #444;
+    opacity: 0.8;
+    padding: 0.2rem 0.5rem;
+    border-radius: 1rem;
+    font-size: 0.72rem;
+    animation: tagLoading 0.9s ease-in-out infinite alternate;
+}
+
+@keyframes tagLoading {
+    0% { opacity: 0.5; }
+    100% { opacity: 1; }
+}
