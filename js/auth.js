@@ -346,13 +346,13 @@ document.addEventListener("DOMContentLoaded", function () {
             authTitle.textContent = "LOGIN";
             submitBtn.textContent = "로그인";
             toggleForm.textContent = "회원가입";
-            authBg.src = "../images/log-in.jpg";
+            // authBg.src = "../images/log-in.jpg";
             tagSection.style.display = "none";
         } else {
             authTitle.textContent = "SIGN UP";
             submitBtn.textContent = "회원가입";
             toggleForm.textContent = "로그인";
-            authBg.src = "../images/sign-up.jpg";
+            // authBg.src = "../images/sign-up.jpg";
 
             setTimeout(function () {
                 tagSection.style.display = "block";
