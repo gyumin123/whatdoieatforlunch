@@ -1,4 +1,5 @@
 /* reset + 기본 공통 스타일 */
+
 * {
     box-sizing: border-box;
     margin: 0;
@@ -6,7 +7,7 @@
 }
 
 body {
-    font-family: "Pretendard", sans-serif;
+    font-family: "Pretendard", sans-serif !important;
     color: #222;
     background-color: #f9f9f9;
 }
