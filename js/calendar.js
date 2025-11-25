@@ -20,8 +20,6 @@ function getMonthMatrix(year, monthIndex) {
     const daysInMonth = last.getDate();       // 28~31
 
     // 이 달을 그리기 위해 필요한 칸 수 (5주 or 6주)
-    // 예: firstDay=3(수), days=30 → (3 + 30) = 33 → 5주(35칸)
-    //     firstDay=6(토), days=31 → (6 + 31) = 37 → 6주(42칸)
     const weeks = Math.ceil((firstDay + daysInMonth) / 7); // 5 또는 6
     const cellCount = weeks * 7;                           // 35 또는 42
 

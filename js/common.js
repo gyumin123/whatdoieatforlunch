@@ -21,7 +21,9 @@ document.addEventListener("DOMContentLoaded", function () {
         if ($deletelocal) {
             $deletelocal.addEventListener("click", function (e) {
                 const keysToDelete = ['검색데이터', '검색결과'];
-                deleteLocalStorageItems(keysToDelete);
+                keysToDelete.forEach(function (key) {
+                    localStorage.removeItem(key);
+                });
             });
         } else {
             return;
