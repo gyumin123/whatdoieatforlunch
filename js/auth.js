@@ -290,7 +290,7 @@ document.addEventListener("DOMContentLoaded", function () {
             user.tags = tags;
             saveUsers(users);
 
-            // 🔥 요청사항: 정보 저장 성공 → 메인 화면 이동
+
             window.location.href = "../index.html";
             return;
         }

@@ -65,7 +65,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
                     diaryLink.insertAdjacentElement("beforeend", msg);
 
-                    // 1초 뒤에 사라짐
+
                     setTimeout(function () {
                         msg.style.opacity = "0";
                         setTimeout(function () {
