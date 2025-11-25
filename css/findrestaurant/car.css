@@ -37,7 +37,7 @@
 /* 1. 버튼 기본 스타일 (변화 없음) */
 .car > .parking > .button {
     position: absolute;
-    right: -4rem;
+    right: -8rem;
     top: 1rem;
     font-family: 'FlightSans', sans-serif;
     font-size: 1.5rem;
