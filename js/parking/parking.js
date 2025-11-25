@@ -51,22 +51,22 @@ document.addEventListener("DOMContentLoaded", () => {
                 background: ${bgColor};
                 color: #ffffff;
                 border-radius: 0.625rem;
-                font-weight: bold;
+                font-weight: 500;
                 text-align: center;
             ">
                 ${text}
-                <div style="
-                    position: absolute;
-                    bottom: -0.5rem;
-                    left: 50%;
-                    transform: translateX(-50%);
-                    width: 0;
-                    height: 0;
-                    border-left: 0.5rem solid transparent;
-                    border-right: 0.5rem solid transparent;
-                    border-top: 0.5rem solid ${bgColor};
-                "></div>
-            </div>
+               <div style="
+                 position:absolute;
+                 bottom:-0.5rem;
+                 left:51%; 
+                 transform:translateX(-50%);
+                 width:0;height:0;
+                 border-left:0.5rem solid transparent;
+                 border-right:0.5rem solid transparent;
+                 border-top-width:0.5rem;
+                 border-top-style:solid;
+                 border-top-color:${bgColor};
+            "></div>
         `;
     }
 
@@ -180,7 +180,7 @@ document.addEventListener("DOMContentLoaded", () => {
                     originalParkingItems.forEach(i => inner.appendChild(i));
                 }
                 if (sortCaption) {
-                    sortCaption.textContent = '가까운 순으로 정렬';
+                    sortCaption.textContent = '최단거리';
                 }
                 return;
             }
@@ -197,7 +197,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
             // 캡션 변경
             if (sortCaption) {
-                sortCaption.textContent = '원래대로 정렬';
+                sortCaption.textContent = '기본정렬';
             }
         }
 
@@ -270,10 +270,18 @@ document.addEventListener("DOMContentLoaded", () => {
                         zIndex: 10
                     });
 
-                    marker.addListener('click', () => {
+                    marker.addListener('click', () => { /*바운스문제:위치계산해서가져오늘걸로개선*/
                         setActiveParking(index);
                         map.panTo(pos);
-                        item.scrollIntoView({block:'center', behavior:'smooth'});
+
+                        const listInner = item.parentElement;
+                        if (listInner) {
+                            const targetScrollTop = item.offsetTop - (listInner.offsetHeight / 2) + (item.offsetHeight / 2);
+                            listInner.scrollTo({
+                                top: targetScrollTop,
+                                behavior: 'smooth'
+                            });
+                        }
                     });
 
                     item.addEventListener('click', () => {
@@ -292,10 +300,8 @@ document.addEventListener("DOMContentLoaded", () => {
                 originalParkingItems = Array.from(inner.querySelectorAll('.parking-item'));
 
                 // 체크박스 상태에 맞게 정렬/문구 맞추기
-                if (sortCheckbox && sortCheckbox.checked) {
+                if (sortCheckbox) {
                     sortParkingListByDistance();
-                } else if (sortCaption) {
-                    sortCaption.textContent = '가까운 순으로 정렬';
                 }
 
                 showAllParkingMarkers();
