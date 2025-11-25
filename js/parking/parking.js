@@ -57,7 +57,6 @@ document.addEventListener("DOMContentLoaded", () => {
                 ${text}
                <div style="
                  position:absolute;
-                 bottom:-0.5rem;
                  left:51%; 
                  transform:translateX(-50%);
                  width:0;height:0;
