@@ -132,10 +132,10 @@ function renderCards(container, data) {
 const diaryData = isLoggedIn ? getDiaryArray() : [];
 
 const dummyCards = [
-    {title: "나의 식단일기", desc: "일기작성에서 기록을 시작해보세요!"},
-    {title: "나의 식단일기", desc: "일기작성에서 기록을 시작해보세요!"},
-    {title: "나의 식단일기", desc: "일기작성에서 기록을 시작해보세요!"},
-    {title: "나의 식단일기", desc: "일기작성에서 기록을 시작해보세요!"}
+    {title: "나의 식단일기", desc: "식단기록에서 시작해보세요!"},
+    {title: "나의 식단일기", desc: "식단기록에서 시작해보세요!"},
+    {title: "나의 식단일기", desc: "식단기록에서 시작해보세요!"},
+    {title: "나의 식단일기", desc: "식단기록에서 시작해보세요!"}
 ];
 
 let finalCards = [];
