@@ -25,26 +25,18 @@
     flex: 0 0 30%;
 }
 
-.auth-image img#authBg {
-    display: none !important;
-}
 
-
-
-#authTitle,
-#authDesc {
+#authTitle{
     position: absolute;
-    left: 3.75rem;
+    top: 28%;
+    left: 6%;
+    transform: translateY(-50%);
     color: #fff;
     margin: 0;
-    padding: 0;
-}
-
-#authTitle {
-    top: 8rem;
     font-size: 1.8rem;
     font-weight: 700;
 }
+
 
 
 
@@ -52,15 +44,12 @@
     flex: 0 0 70%;
     height: 100%;
     padding: 0;
-
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
-
     transform: scale(0.97);
     transform-origin: center center;
-
     overflow: hidden;
 }
 
@@ -170,10 +159,8 @@ input:focus {
     width: 100%;
     padding: 0.65rem;
     margin-top: 0.3rem;
-
-    background: #FFC5BF;
-    color: #242424;
-
+    background: #FFBEB8;
+    color: #fff;
     border: none;
     border-radius: 0.35rem;
     font-weight: 600;
