@@ -135,8 +135,9 @@
     border-radius: 0.5rem;
     box-sizing: border-box;
     content: '';
-    /*content: "★";*/
+    pointer-events: none;
 }
+
 
 .date-cell.today::after{
     top: 0.175rem;
@@ -154,7 +155,9 @@
     font-weight: 500;
     position: absolute;
     text-align: center;
+    pointer-events: none;
 }
+
 
 /*패널 토글 버튼*/
 .panel-toggle {
