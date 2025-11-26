@@ -252,6 +252,11 @@
     font-size: 0.8rem;
 }
 
+.journal-sub {
+    color: #c2c2c7;
+    font-size: 0.7rem;
+}
+
 .journal-btn {
     font-size: 0.8rem;
     padding: 0.3rem 0.75rem;
