@@ -13,24 +13,20 @@
     flex-direction: column;
     gap: 1.5rem;
     z-index: 1001;
-
-    /* 처음에는 화면 왼쪽 밖에 숨김 */
     transform: translateX(-100%);
     transition: transform 0.3s ease;
 }
 
-/* JS에서 .open 붙여서 보여주기 */
+
 .side-panel.open {
     transform: translateX(0);
 }
 
-/* 날씨 패널 전용 색/배경 등 있으면 여기서 */
 .weather-panel {
-    /* 예: 전체 패널 배경 살짝 푸르게 */
+
     background-color: #f5fbff;
 }
 
-/* 일기 패널 전용 스타일 (톤만 살짝 다르게) */
 .diary-panel {
     background-color: #fffaf5;
 }
@@ -105,7 +101,6 @@
 
 
 /* 오늘 날씨 카드 */
-
 .today-weather {
     position: relative;
     border-radius: 1.25rem;
@@ -115,7 +110,6 @@
     background: linear-gradient(160deg, #6bb8ff 0%, #8fd3ff 40%, #a2e4ff 100%);
 }
 
-/* 오른쪽 위 동그란 포인트 */
 .today-weather::after {
     content: "";
     position: absolute;
@@ -364,7 +358,7 @@
     gap: 0.4rem;
 }
 
-/* 개별 일지 카드 (아코디언용, 실제 구조는 JS에서 렌더링 예정) */
+/* 개별 일지 카드 (아코디언용) */
 .journal-item {
     border-radius: 0.5rem;
     border: 0.0625rem solid #e5e5ea;

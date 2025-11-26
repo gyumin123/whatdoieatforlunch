@@ -1,5 +1,3 @@
-// calendar js
-
 // === 날짜 유틸 ===
 function formatYmd(date) {
     const y = date.getFullYear();
@@ -13,15 +11,15 @@ function formatYmd(date) {
 function getMonthMatrix(year, monthIndex) {
     // monthIndex: 0~11
     const first = new Date(year, monthIndex, 1);
-    const firstDay = first.getDay();          // 0 = 일요일
+    const firstDay = first.getDay();
 
     // 이 달이 며칠까지 있는지
     const last = new Date(year, monthIndex + 1, 0);
-    const daysInMonth = last.getDate();       // 28~31
+    const daysInMonth = last.getDate();
 
     // 이 달을 그리기 위해 필요한 칸 수 (5주 or 6주)
-    const weeks = Math.ceil((firstDay + daysInMonth) / 7); // 5 또는 6
-    const cellCount = weeks * 7;                           // 35 또는 42
+    const weeks = Math.ceil((firstDay + daysInMonth) / 7);
+    const cellCount = weeks * 7;
 
     // 달력의 첫 칸(맨 위 일요일)에 들어갈 날짜
     const start = new Date(year, monthIndex, 1 - firstDay);
@@ -68,7 +66,7 @@ function renderCalendar() {
     const matrix = getMonthMatrix(year, month);
     const thisMonthIndex = month;
     const todayStr = formatYmd(today);
-// 타이틀 11월 이런 느낌
+
     monthLabel.innerText = `${month + 1}월`;
 
     matrix.forEach((dateObj) => {
@@ -156,7 +154,7 @@ function initSidePanels() {
 
     if (!weatherPanel || !diaryPanel || !weatherBtn || !diaryBtn) return;
 
-    // 공통으로 쓰는 helper
+
     const closeAll = () => {
         weatherPanel.classList.remove('open');
         diaryPanel.classList.remove('open');
@@ -183,7 +181,7 @@ function initSidePanels() {
     });
 }
 
-// ====  초기화 ====
+
 document.addEventListener('DOMContentLoaded', () => {
     const toggleBtn = document.getElementById('weatherToggle');
     const weatherPanel = document.getElementById('weatherPanel');
@@ -261,7 +259,7 @@ document.addEventListener('DOMContentLoaded', () => {
 // 날짜별 일기 관리
 
 const DIARY_KEY = 'lunchDiary';
-let diaryCurrentDate = null; // 모달에서 현재 편집 중인 날짜 (YYYY-MM-DD)
+let diaryCurrentDate = null;
 
 /** localStorage에서 일기 map 불러오기 { 'YYYY-MM-DD': '내용', ... } */
 function loadDiaryMap() {
@@ -276,18 +274,18 @@ function loadDiaryMap() {
     }
 }
 
-/** 일기 map 저장하기 */
+
 function saveDiaryMap(map) {
     localStorage.setItem(DIARY_KEY, JSON.stringify(map));
 }
 
-/** 일기 목록 렌더링 (아코디언) */
+// 일기 목록
 function renderDiaryList() {
     const listEl = document.getElementById('diaryList');
     if (!listEl) return;
 
     const map = loadDiaryMap();
-    const entries = Object.entries(map); // [ [date, content], ... ]
+    const entries = Object.entries(map);
 
     // 최신 날짜순으로 정렬
     entries.sort((a, b) => (a[0] < b[0] ? 1 : -1));
@@ -345,7 +343,7 @@ function renderDiaryList() {
     });
 }
 
-/** 모달 열기 */
+// 모달 열기
 function openDiaryModal(dateStr) {
     const modal = document.getElementById('diaryModal');
     const dateSpan = document.getElementById('diaryModalDate');
@@ -362,10 +360,10 @@ function openDiaryModal(dateStr) {
     // 룰렛 결과 따라 placeholder 변경
     const  todayStr = formatYmd(new Date());
     if (dateStr === todayStr) {
-        // 오늘 -> 룰렛 결과 기반 플레이스 홀더
+
         updateDiaryPlaceholderFromRoulette();
     } else {
-        // 오늘이 아닐 때는 기본 문구
+
         textarea.placeholder = DIARY_PLACEHOLDER_DEFAULT;
     }
 
@@ -374,7 +372,7 @@ function openDiaryModal(dateStr) {
     textarea.focus();
 }
 
-/** 모달 닫기 (단순 닫기) */
+// 모달 닫기
 function closeDiaryModal() {
     const modal = document.getElementById('diaryModal');
     if (!modal) return;
@@ -382,7 +380,7 @@ function closeDiaryModal() {
     modal.setAttribute('aria-hidden', 'true');
 }
 
-/** 모달에서 저장 */
+// 모달에서 저장
 function handleDiarySave() {
     if (!diaryCurrentDate) {
         closeDiaryModal();
@@ -406,7 +404,7 @@ function handleDiarySave() {
     closeDiaryModal();
 }
 
-/** 모달에서 삭제 버튼 */
+// 모달에서 삭제 버튼
 function handleDiaryDelete() {
     if (!diaryCurrentDate) {
         closeDiaryModal();
@@ -421,7 +419,7 @@ function handleDiaryDelete() {
     closeDiaryModal();
 }
 
-/** 일기 패널 / 모달 전체 초기화 */
+// 일기 패널 / 모달 전체 초기화
 function initDiaryFeature() {
     const writeBtn = document.getElementById('diaryWriteBtn');
     const listEl = document.getElementById('diaryList');
@@ -520,14 +518,14 @@ function updateDiaryPlaceholderFromRoulette() {
             return;
         }
 
-        // data.name 예: "스시집"
+
         const rawName = data.name;
         const parts = rawName.split(' ');
-        // 이모지를 떼고 상호명만 남기기
+
         const storeName =
             parts.length > 1 ? parts.slice(1).join(' ') : rawName;
 
-        // 여기서 룰렛 결과(식당 이름) 들어간 문구 생성
+
         textarea.placeholder =
             `‘${storeName}’에 다녀오셨나요? 그곳의 식사는 어떠셨나요?`;
     } catch (e) {
@@ -542,6 +540,6 @@ const resetRoulette = () => {
     result = '';
     resultMenuContent = '';
     isSpinning = false;
-    localStorage.removeItem('추천결과'); // 이 줄 추가
+    localStorage.removeItem('추천결과');
     updateDOM();
 };

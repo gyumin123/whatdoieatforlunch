@@ -1,35 +1,22 @@
 function getWeatherInfo(code) {
-    const map = {
-        0:  { text: '맑음',         icon: '☀️' },
-        1:  { text: '대체로 맑음',   icon: '🌤️' },
-        2:  { text: '부분 흐림',     icon: '⛅' },
-        3:  { text: '흐림',         icon: '☁️' },
+    const weatherMap = {
+        0:  { text: '맑음', icon: '☀️' },
+        1:  { text: '대체로 맑음', icon: '🌤️' },
+        2:  { text: '부분 흐림', icon: '⛅' },
+        3:  { text: '흐림', icon: '☁️' },
 
-        45: { text: '안개',         icon: '🌫️' },
-        48: { text: '착빙 안개',     icon: '🌫️' },
+        45: { text: '안개', icon: '🌫️' },
 
-        51: { text: '이슬비',       icon: '🌦️' },
-        53: { text: '이슬비',       icon: '🌦️' },
-        55: { text: '이슬비',       icon: '🌦️' },
+        51: { text: '이슬비', icon: '🌦️' },
+        61: { text: '비', icon: '🌧️' },
+        80: { text: '소나기', icon: '🌧️' },
 
-        61: { text: '약한 비',      icon: '🌧️' },
-        63: { text: '비',          icon: '🌧️' },
-        65: { text: '강한 비',      icon: '🌧️' },
+        71: { text: '눈', icon: '❄️' },
 
-        71: { text: '눈',          icon: '❄️' },
-        73: { text: '눈',          icon: '❄️' },
-        75: { text: '강한 눈',      icon: '❄️' },
-
-        80: { text: '소나기',       icon: '🌧️' },
-        81: { text: '소나기',       icon: '🌧️' },
-        82: { text: '강한 소나기',   icon: '🌧️' },
-
-        95: { text: '뇌우',         icon: '⛈️' },
-        96: { text: '뇌우',         icon: '⛈️' },
-        99: { text: '뇌우',         icon: '⛈️' }
+        95: { text: '뇌우', icon: '⛈️' }
     };
-
     return map[code] || { text: '알 수 없음', icon: '❔' };
+
 }
 
 function getFood(temp, condition) {
@@ -40,7 +27,7 @@ function getFood(temp, condition) {
         return '비 오는 날엔 따끈한 국물! 🍜 우동/라멘/찌개 추천!';
     }
     if (c.includes('눈')) {
-        return '눈 오는 날엔 전골/찌개/어묵탕이 잘 어울려요 ❄️';
+        return '눈 오는 날엔 전골/찌개/어묵탕이 잘 어울려요! ❄️';
     }
     if (t <= 0) {
         return '매우 추워요 🥶 따뜻한 국물류가 최고!';
@@ -230,13 +217,12 @@ function addWishFromInput() {
     const list = loadWishList();
 
     if (list.length >= 7) {
-        alert('최대 7개까지 저장할 수 있습니다요.');
+        alert('최대 7개까지 저장할 수 있습니다.');
         return;
     }
 
-    // 같은 내용 중복 저장 막고 싶으면 이 줄 유지
     if (list.includes(text)) {
-        alert('이미 목록에 있는 메뉴입니다요.');
+        alert('이미 목록에 있는 메뉴입니다.');
         return;
     }
 
@@ -285,7 +271,7 @@ function initWishBox() {
         }
     });
 
-    // 처음 로드 시 그려주기
+
     renderWishList();
 }
 

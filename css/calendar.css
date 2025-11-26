@@ -32,7 +32,7 @@
     color: #555555;
 }
 
-/*캘린더 헤더(이전달 버튼, 현재월, 다음달 버튼)*/
+/*캘린더 헤더*/
 #calendar > .calendar-container > .calendar-header {
     align-items: center;
     display: flex;
@@ -147,8 +147,6 @@
     position: fixed;
     transform: translateY(-50%);
     z-index: 9;
-
-    /*버튼 부드럽게 움직이기*/
     transition: left 300ms ease;
 }
 
