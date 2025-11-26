@@ -263,7 +263,7 @@ function renderNews(type) {
       </div>
       <div class="store-info">
         <h4>${item.title}</h4>
-        <p>${item.desc}</p>
+        <p class="store-desc">"${item.desc}"</p>
         <p><strong>주소:</strong> ${item.addr}</p>
         <p><strong>영업시간:</strong> ${item.hours}</p>
         <p><strong>주차:</strong> ${item.parking}</p>

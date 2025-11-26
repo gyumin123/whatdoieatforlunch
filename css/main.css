@@ -400,6 +400,10 @@
     line-height: 1.4;
     color: #555;
 }
+.store-info .store-desc{
+    margin-bottom:0.625rem;
+    text-align: left;
+}
 
 .next-btn {
     position: absolute;
