@@ -92,18 +92,24 @@
     padding: 0.5rem 1rem;
 }
 #shop .store-list {
-
     display: grid; /* flex를 grid로 변경 */
     grid-template-columns: 1fr 1fr; /* 1:1 비율의 2개 열 생성 */
     gap: 1rem; /* 아이템 사이의 간격 */
     padding: 2rem 2rem;
     cursor: pointer;
+    position: relative;
+
 }
 
 #shop .store-list > .no-result {
+    grid-column: 1 / -1;
+
+    align-self: center;
+    display: flex;
+    justify-content: center;
     font-weight: 500;
     font-size: 1.2rem;
-    padding-bottom: 12rem;
+
 }
 #shop .store-list >.warn {
     grid-column: 1 / -1;

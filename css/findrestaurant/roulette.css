@@ -108,9 +108,7 @@ body {
     color: transparent;
 }
 
-/* ==================================== */
-/* 4. 룰렛 영역 */
-/* ==================================== */
+
 .wheel-area {
     /* relative w-72 h-72 mx-auto mb-6 */
     position: relative;

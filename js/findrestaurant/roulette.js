@@ -6,7 +6,6 @@ const spinBtn = document.getElementById('spin-roulette-btn');
 const resetBtn = document.getElementById('reset-roulette-btn');
 const resultDisplay = document.getElementById('result-display');
 const resultText = document.getElementById('result-text');
-const resultMenu = document.getElementById('result-menu');
 const wheelContainer = document.getElementById('roulette-wheel');
 const svgElement = wheelContainer.querySelector('svg');
 
@@ -35,7 +34,7 @@ const getEmojiForCategory = (category) => {
         case '차': return '☕';
         case '술한잔하기 좋은 집': return '🍻';
         case '별식': return '🌟';
-        default: return '🍴'; // 기본값
+        default: return '🍴';
     }
 };
 
@@ -54,9 +53,9 @@ const getColor = (index) => colorPalette[index % colorPalette.length];
 
 
 const drawRoulette = () => {
-    svgElement.innerHTML = ''; // 기존 내용 초기화
+    svgElement.innerHTML = '';
 
-    if (menuItems.length === 0) return; // 그릴 아이템이 없으면 종료
+    if (menuItems.length === 0) return;
 
     const segmentAngle = 360 / menuItems.length;
 
@@ -89,11 +88,11 @@ const drawRoulette = () => {
         g.setAttribute('transform', `rotate(${textAngle} 50 50)`);
 
         const parts = item.name.split(' ');
-        const emoji = parts[0]; // 첫 번째 부분 (이모지)
-        const storeName = parts.slice(1).join(' '); // 나머지 부분 (상호명)
+        const emoji = parts[0];
+        const storeName = parts.slice(1).join(' ');
 
-        const emojiY = 22; // 이모지 Y좌표
-        const nameY = 15;  // 상호명 Y좌표
+        const emojiY = 22;
+        const nameY = 15;
 
 
         const text1 = document.createElementNS("http://www.w3.org/2000/svg", "text");
@@ -122,26 +121,21 @@ const drawRoulette = () => {
 };
 
 const updateDOM = () => {
-    // 모달 표시/숨김
+
     modal.classList.toggle('hidden', !isOpen);
 
-    // 룰렛 회전 적용
     wheelContainer.style.transform = `rotate(${rotation}deg)`;
     wheelContainer.style.transition = isSpinning
         ? 'transform 4s cubic-bezier(0.17, 0.67, 0.12, 0.99)'
         : 'none';
 
-    // 스핀 버튼 상태 및 텍스트
     spinBtn.disabled = isSpinning || menuItems.length === 0;
     spinBtn.textContent = isSpinning ? '돌리는 중...' : '룰렛 돌리기 🎰';
     spinBtn.classList.toggle('is-spinning', isSpinning);
 
-    // --- 🔽 [수정된 부분] 🔽 ---
-    // 결과 표시 영역
     resultDisplay.classList.toggle('hidden', !result);
     resultText.textContent = result; // 상호명 표시
 
-    // [추가] result-menu 요소 찾아서 메뉴 텍스트 설정
     const resultMenu = document.getElementById('result-menu');
     if (resultMenu) {
         resultMenu.textContent = resultMenuContent;
