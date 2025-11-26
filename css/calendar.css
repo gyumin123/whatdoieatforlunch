@@ -126,13 +126,34 @@
 
 /*선택한 날짜*/
 .date-cell.selected::before {
-    width: 1.5rem;
-    height: 1.5rem;
+    position: absolute;
+    top: 0;
+    left: -0.4rem;
+    width: 108%;
+    height: 100%;
+    border: 0.08rem solid #ff9361;
     border-radius: 0.5rem;
     box-sizing: border-box;
-    color: #ff9361;
-    content: "★";
+    content: '';
+    /*content: "★";*/
+}
+
+.date-cell.today::after{
+    top: 0.175rem;
+    left:-0.25rem;
+    width: 1rem;
+    height: 1rem;
+    border: 0.06rem solid #ff9361;
+    border-radius: 999rem;
+    background-color: #ff9361;
+    content: 'T';
+    color: #ffffff;
+    display: block;
+    font: inherit;
+    font-size: 0.675rem;
+    font-weight: 500;
     position: absolute;
+    text-align: center;
 }
 
 /*패널 토글 버튼*/
