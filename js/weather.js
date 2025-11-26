@@ -15,7 +15,14 @@ function getWeatherInfo(code) {
 
         95: { text: '뇌우', icon: '⛈️' }
     };
-    return map[code] || { text: '알 수 없음', icon: '❔' };
+    const c = Number(code);
+    let normalized = c;
+    if ([53, 55].includes(c)) normalized = 51;
+    else if ([63, 65].includes(c)) normalized = 61;
+    else if ([81, 82].includes(c)) normalized = 80;
+    else if ([73, 75].includes(c)) normalized = 71;
+    else if ([96, 99].includes(c)) normalized = 95;
+    return weatherMap[normalized] || { text: '알 수 없음', icon: '❔' };
 
 }
 
