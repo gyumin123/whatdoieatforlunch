@@ -60,6 +60,10 @@
     display: none;
 }
 
+.parking-sort-control > .caption:hover {
+    cursor: pointer;
+}
+
 .parking-sort-control > .image > .checkbox-checked {
     display: none;
 }
