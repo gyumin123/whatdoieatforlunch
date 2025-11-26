@@ -67,8 +67,10 @@ document.getElementById('searchForm').addEventListener('submit', async function(
 // 퀵메뉴 구현위해 함수추가
 
 document.addEventListener('DOMContentLoaded', async () => {
+
     const storedDataString = localStorage.getItem('검색데이터');
     scrollToResults();
+
     const populateForm = (data) => {
         document.getElementById('menu').value = data.menu || "";
         document.getElementById('region').value = data.region || "중구";
@@ -111,10 +113,15 @@ document.addEventListener('DOMContentLoaded', async () => {
         }
     }
 });
+const $reservationForm = document.getElementById('reservation');
+const $alertMessage = $reservationForm.querySelector(':scope> #shop >.title >.alert');
+
+
 
 document.getElementById('searchForm').addEventListener('submit', async function(e) {
     e.preventDefault();
     scrollToResults();
+    $alertMessage.classList.add('hidden');
     const formData = new FormData(this);
     const data = Object.fromEntries(formData);
 
@@ -134,5 +141,6 @@ document.getElementById('searchForm').addEventListener('submit', async function(
     if (typeof loadStoreList === 'function') {
         loadStoreList();
     } else {
+
     }
 });

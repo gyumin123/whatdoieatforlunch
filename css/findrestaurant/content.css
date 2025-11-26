@@ -18,6 +18,28 @@
     font-size: 1.2rem;
     font-weight: 700;
     color: #737373;
+    position: relative;
+    display: flex;
+    flex-direction: row;
+}
+#shop .title > .alert {
+    position: absolute;
+    right: 2rem;
+    display: flex;
+    flex-direction: row;
+    gap: 0.5rem;
+    align-items: center;
+    font-size: 1rem;
+    font-weight: 500;
+    color: #007fff;
+}
+#shop .title > .alert.hidden {
+  display: none;
+}
+#shop .title > .alert >.img {
+    width: 1.5rem;
+    height:1.5rem;
+    filter: grayscale(0.5);
 }
 #shop .now {
     position: absolute;
@@ -40,7 +62,7 @@
 }
 #shop .now::before {
     content: "";
-    background-image: url(../../images/icon.png);
+  /*  background-image: url(../../images/icon.png);*/
     width: 16px;
     height: 16px;
     background-size: contain;

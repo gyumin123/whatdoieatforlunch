@@ -184,8 +184,9 @@ function loadStoreList() {
 
                         if (storesToDisplay.length === 0) {
                             storeListElement.innerHTML = '<li class="no-result">조건에 맞는 식당이 없습니다.</li>';
-
-
+                            const $reservationForm = document.getElementById('reservation');
+                            const $alertMessage = $reservationForm.querySelector(':scope> #shop >.title >.alert');
+                            $alertMessage.classList.add('hidden');
                             openBtn.classList.add('hidden');
                             car.classList.add('hidden');
                             return;
@@ -194,7 +195,11 @@ function loadStoreList() {
                             .map((storeData, index) => createStoreListItem(storeData, index))
                             .filter(item => item !== null);
                         if (storeItems.length > 0) {
+
                             storeListElement.append(...storeItems);
+                            const $reservationForm = document.getElementById('reservation');
+                            const $alertMessage = $reservationForm.querySelector(':scope> #shop >.title >.alert');
+                            $alertMessage.classList.remove('hidden');
                             document.querySelectorAll('.store').forEach((el, idx) => {
                                 el.addEventListener('click', () => {
                                     const stores = JSON.parse(localStorage.getItem('검색결과') || '[]');
@@ -209,6 +214,7 @@ function loadStoreList() {
                                     window.location.href = `/whatdoieatforlunch/pages/parking.html?x=${x}&y=${y}&name=${name}`;
 
                                 });
+
                             });
 
                             console.log(` ${storeItems.length}`);
@@ -216,7 +222,6 @@ function loadStoreList() {
                             openBtn.classList.remove('hidden');
                             car.classList.remove('hidden');
                             // 스크롤 이벤트함수
-
 
                         } else {
                             storeListElement.innerHTML = '<li class="no-result">조건에 맞는 식당이 없습니다. (항목 생성 실패)</li>';
