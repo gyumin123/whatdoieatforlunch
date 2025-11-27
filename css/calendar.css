@@ -53,10 +53,6 @@
     color: #c2c2c7;
 }
 
-#calendar > .calendar-container > .calendar-header > .button:hover {
-    color: #959595;
-}
-
 /*요일 줄*/
 #calendar > .calendar-container > .weekday {
     color: #c2c2c7;
@@ -72,6 +68,13 @@
     line-height: 1.3rem;
 }
 
+.prevBtn {
+    margin-right: 2.5rem;
+}
+
+.nextBtn {
+    margin-left: 2.5rem;
+}
 
 /*========= JS로 만들어지는 영역 기준 =========*/
 /*날짜 그리드 컨테이너*/
