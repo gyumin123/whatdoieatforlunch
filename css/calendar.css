@@ -53,6 +53,10 @@
     color: #c2c2c7;
 }
 
+#calendar > .calendar-container > .calendar-header > .button:hover {
+    color: #959595;
+}
+
 /*요일 줄*/
 #calendar > .calendar-container > .weekday {
     color: #c2c2c7;

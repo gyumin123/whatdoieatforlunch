@@ -40,7 +40,7 @@ function getFood(temp, condition) {
         return '매우 추워요 🥶 따뜻한 국물류가 최고!';
     }
     if (t <= 10) {
-        return '약간 쌀쌀! 🍛 카레/제육/돈까스 추천!';
+        return '약간 쌀쌀! 🍛 카레/제육/돈가스 추천!';
     }
     if (t <= 22) {
         return '적당한 날씨! 🍝 파스타/덮밥/분식 다 좋아요 😺';
@@ -189,7 +189,13 @@ const ALLOWED_MENUS = [
     // 비빔밥
     "전주 비빔밥", "돌솥 비빔밥", "육회 비빔밥", "꼬막 비빔밥", "참치 비빔밥", "제육 비빔밥", "낙지 비빔밥", "열무 비빔밥", "산채 비빔밥", "불고기 비빔밥", "멍게 비빔밥", "콩나물 비빔밥", "무생채 비빔밥", "날치알 비빔밥", "비빔밥",
     //솥밥
-    "스테이크 솥밥", "도미 솥밥", "전복 솥밥", "장어 솥밥", "연어 솥밥", "가지 솥밥", "버섯 솥밥", "명란 솥밥", "꼬막 솥밥", "갈비 솥밥", "영양 솥밥", "곤드레 솥밥", "해물 솥밥", "차돌박이 솥밥", "고등어 솥밥", "솥밥"
+    "스테이크 솥밥", "도미 솥밥", "전복 솥밥", "장어 솥밥", "연어 솥밥", "가지 솥밥", "버섯 솥밥", "명란 솥밥", "꼬막 솥밥", "갈비 솥밥", "영양 솥밥", "곤드레 솥밥", "해물 솥밥", "차돌박이 솥밥", "고등어 솥밥", "솥밥",
+    //솥밥
+    "스테이크 솥밥", "도미 솥밥", "전복 솥밥", "장어 솥밥", "연어 솥밥", "가지 솥밥", "버섯 솥밥", "명란 솥밥", "꼬막 솥밥", "갈비 솥밥", "영양 솥밥", "곤드레 솥밥", "해물 솥밥", "차돌박이 솥밥", "고등어 솥밥", "솥밥",
+    "전골", "불고기 전골", "버섯 전골", "곱창 전골", "만두 전골", "두부 전골", "해물 전골", "부대 전골", "낙곱새", "밀푀유나베", "소고기 전골", "샤브샤브", "어묵 전골", "김치 만두 전골", "모츠나베", "대창 전골",
+    "찌개", "김치찌개", "참치 김치찌개", "돼지고기 김치찌개", "된장찌개", "차돌 된장찌개", "해물 된장찌개", "우렁 된장찌개", "순두부찌개", "해물 순두부찌개", "부대찌개", "청국장", "고추장찌개", "비지찌개", "동태찌개", "짜글이", "스팸 김치찌개",
+    "탕", "갈비탕", "설렁탕", "곰탕", "삼계탕", "감자탕", "육개장", "매운탕", "알탕", "추어탕", "꼬리곰탕", "도가니탕", "꽃게탕", "연포탕", "나가사키 짬뽕탕", "홍합탕", "조개탕", "누룽지탕", "어묵탕",
+    "국", "해장국", "미역국", "소고기 무국", "콩나물국", "북어국", "떡국", "떡만두국", "시래기국", "황태 해장국", "뼈해장국", "선지 해장국", "올갱이 해장국", "우거지국", "순대국", "수구레 국밥", "재첩국", "굴국밥"
 ];
 
 // localStorage에서 불러오기
@@ -246,12 +252,38 @@ function renderWishList() {
     });
 }
 //11월26일추가: ALERT창 대체문구 목적
+let wishErrorTimer1, wishErrorTimer2, wishErrorTimer3;
 function showWishError(msg) {
     const err = document.getElementById('wishError');
-    if (err) {
-        err.textContent = msg;
-        err.style.display = 'block';
-    }
+    if (!err) return;
+
+    clearTimeout(wishErrorTimer1);
+    clearTimeout(wishErrorTimer2);
+    clearTimeout(wishErrorTimer3);
+
+    err.textContent = msg;
+    err.style.display = 'block';
+
+    err.style.opacity = '1';
+    err.style.height = '1rem';
+    err.style.marginTop = '-0.5rem';
+    err.style.marginBottom = '0.5rem';
+
+
+    wishErrorTimer1 = setTimeout(function () {
+        err.style.transition = 'all 0.4s ease'
+        err.style.opacity = '0';
+
+        wishErrorTimer2 = setTimeout(function () {
+            err.style.height = '0';
+            err.style.marginTop = '0';
+            err.style.marginBottom = '0';
+
+            wishErrorTimer3 = setTimeout(function () {
+                err.style.display = 'none';
+            }, 400);
+        }, 400);
+    }, 1000);
 }
 
 // function clearWishError() {
