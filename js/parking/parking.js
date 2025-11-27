@@ -28,16 +28,31 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // 마커 이미지
     const STORE_MARKER_SRC = "../images/parking/marker.png";
+    const STORE_MARKER_ACTIVE_SRC = "../images/parking/marker_active.png"
     const PARKING_MARKER_SRC = "../images/parking/markerP.png";
+    const ACTIVE_PARKING_MARKER_SRC = "../images/parking/markerP_active.png";
 
+    // 음식점 마커이미지
     const STORE_MARKER_IMAGE = new kakao.maps.MarkerImage(
         STORE_MARKER_SRC,
-        new kakao.maps.Size(40, 40),
+        new kakao.maps.Size(50, 50),
+        { offset: new kakao.maps.Point(20, 40) }
+    );
+    // 음식점 클릭시 이미지
+    const STORE_MARKER_ACTIVE_IMAGE = new kakao.maps.MarkerImage(
+        STORE_MARKER_ACTIVE_SRC,
+        new kakao.maps.Size(50, 50),
         { offset: new kakao.maps.Point(20, 40) }
     );
 
     const PARKING_MARKER_IMAGE = new kakao.maps.MarkerImage(
         PARKING_MARKER_SRC,
+        new kakao.maps.Size(40, 40),
+        { offset: new kakao.maps.Point(16, 32) }
+    );
+
+    const ACTIVE_PARKING_MARKER_IMAGE = new kakao.maps.MarkerImage(
+        ACTIVE_PARKING_MARKER_SRC,
         new kakao.maps.Size(40, 40),
         { offset: new kakao.maps.Point(16, 32) }
     );
@@ -57,7 +72,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 ${text}
                <div style="
                  position:absolute;
-                 left:51%; 
+                 left:50%; 
                  transform:translateX(-50%);
                  width:0;height:0;
                  border-left:0.5rem solid transparent;
@@ -91,25 +106,7 @@ document.addEventListener("DOMContentLoaded", () => {
     let activeParkingIndex = null;
     let storeMarker = null;
     let storeOverlay = null;
-    let isFocusMode = false;
 
-    function showOnlyStoreAndActive() {
-        parkingMarkers.forEach((obj, idx) => {
-            if (idx === activeParkingIndex) {
-                obj.marker.setMap(map);
-            } else {
-                obj.marker.setMap(null);
-            }
-        });
-        if (storeMarker) storeMarker.setMap(map);
-    }
-
-    function showAllParkingMarkers() {
-        parkingMarkers.forEach(obj => {
-            obj.marker.setMap(map);
-        });
-        if (storeMarker) storeMarker.setMap(map);
-    }
 
     function setActiveParking(index) {
         if (activeParkingIndex === index) {
@@ -117,22 +114,35 @@ document.addEventListener("DOMContentLoaded", () => {
 
             if (obj?.customOverlay) obj.customOverlay.setMap(null);
             if (obj?.item) obj.item.classList.remove('active');
+            if (obj?.marker) {
+                obj.marker.setImage(PARKING_MARKER_IMAGE);
+            }
 
             if (storeOverlay) storeOverlay.setMap(null);
 
             activeParkingIndex = null;
-            isFocusMode = false;
+            // isFocusMode = false;
             showAllParkingMarkers();
             return;
         }
+        // 원래 마커핀으로
+        if (activeParkingIndex !== null) {
+            const prev = parkingMarkers[activeParkingIndex];
+            if (prev?.marker) {
+                prev.marker.setImage(PARKING_MARKER_IMAGE);
+            }
+        }
 
         activeParkingIndex = index;
-        isFocusMode = true;
 
         parkingMarkers.forEach(obj => {
             if (obj.customOverlay) obj.customOverlay.setMap(null);
             if (obj.item) obj.item.classList.remove('active');
         });
+
+        if (storeMarker) {
+            storeMarker.setImage(STORE_MARKER_IMAGE);
+        }
 
         if (storeOverlay) storeOverlay.setMap(null);
 
@@ -142,7 +152,10 @@ document.addEventListener("DOMContentLoaded", () => {
             if (obj.item) obj.item.classList.add('active');
         }
 
-        showOnlyStoreAndActive();
+        if (obj.marker) {
+            obj.marker.setImage(ACTIVE_PARKING_MARKER_IMAGE);
+        }
+
     }
 
     // 거리 정렬 (가까운 순 / 원래대로)
@@ -243,7 +256,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 item.appendChild(addrEl);
 
                 // 주차장 인포창
-                const overlayContent = createBubbleHtml(parking.place_name, '#007bff');
+                const overlayContent = createBubbleHtml(parking.place_name, '#f18a9b');
                 const customOverlay = new kakao.maps.CustomOverlay({
                     position: pos,
                     content: overlayContent,
@@ -285,7 +298,6 @@ document.addEventListener("DOMContentLoaded", () => {
                 sortParkingListByDistance();
             }
 
-            showAllParkingMarkers();
         };
 
         xhr.onerror = () => console.error("주차장 API 요청 중 네트워크 오류");
@@ -308,21 +320,39 @@ document.addEventListener("DOMContentLoaded", () => {
     storeOverlay = new kakao.maps.CustomOverlay({
         position: storePos,
         content: storeOverlayContent,
-        yAnchor: 2.3,
+        xAnchor: 0.45,
+        yAnchor: 2.2,
         zIndex: 10
     });
 
-    // 페이지 들어가면 바로 음식점 인포창
+    // 페이지 들어가면 바로 음식점 인포창 뜨기
     storeOverlay.setMap(map);
 
     storeMarker.addListener('click', () => {
-        parkingMarkers.forEach(obj => obj.customOverlay.setMap(null));
-        storeOverlay.getMap() ? storeOverlay.setMap(null) : storeOverlay.setMap(map);
+        // 모든 주차장 인포창 닫고 리스트 active 제거, 마커 이미지 기본으로
+        parkingMarkers.forEach(obj => {
+            if (obj.customOverlay) obj.customOverlay.setMap(null);
+            if (obj.item) obj.item.classList.remove('active');
+            if (obj.marker) obj.marker.setImage(PARKING_MARKER_IMAGE);
+        });
 
         activeParkingIndex = null;
-        isFocusMode = false;
-        parkingMarkers.forEach(obj => obj.item.classList.remove('active'));
-        showAllParkingMarkers();
+
+        // 음식점 인포창
+        if (storeOverlay.getMap()) {
+            // 이미 떠 있으면 인포창 닫고 마커도 기본 이미지로
+            storeOverlay.setMap(null);
+            if (storeMarker) {
+                storeMarker.setImage(STORE_MARKER_IMAGE);
+            }
+        } else {
+            // 안 떠 있으면 → 인포창 켜고 마커를 "활성 이미지"로
+            storeOverlay.setMap(map);
+            if (storeMarker) {
+                storeMarker.setImage(STORE_MARKER_ACTIVE_IMAGE);
+            }
+        }
     });
+
     loadParking(storeX, storeY);
 });
