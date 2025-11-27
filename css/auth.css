@@ -37,7 +37,16 @@
     font-weight: 700;
 }
 
-
+.auth-desc{
+    width: 5rem;
+    height: 6rem;
+    mix-blend-mode: multiply;
+    position: absolute;
+    bottom: 5%;
+    left: 15%;
+    transform: translateY(-50%);
+    flex-shrink: 0;
+}
 
 
 .auth-form {

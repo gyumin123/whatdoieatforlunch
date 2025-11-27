@@ -256,7 +256,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 item.appendChild(addrEl);
 
                 // 주차장 인포창
-                const overlayContent = createBubbleHtml(parking.place_name, '#f18a9b');
+                const overlayContent = createBubbleHtml(parking.place_name, '#f18888');
                 const customOverlay = new kakao.maps.CustomOverlay({
                     position: pos,
                     content: overlayContent,
@@ -316,7 +316,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
     // 음식점 인포창
-    const storeOverlayContent = createBubbleHtml(storeName, '#f06000');
+    const storeOverlayContent = createBubbleHtml(storeName, '#fa9256');
     storeOverlay = new kakao.maps.CustomOverlay({
         position: storePos,
         content: storeOverlayContent,
