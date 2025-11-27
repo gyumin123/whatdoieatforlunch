@@ -267,7 +267,13 @@
     cursor: pointer;
 }
 
-
+ #wishError{
+    display: none;
+    color: #d33;
+    font-size: 0.7rem;
+    margin-top: -0.5rem;
+    margin-bottom: 0.5rem;
+}
 
 /* 입력 줄 */
 .wish-form {

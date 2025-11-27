@@ -102,10 +102,10 @@ ul {
 
 
 select {
-    -webkit-appearance: none; /* Chrome, Safari */
-    border: none;             /* 기본 테두리 제거 */
-    background-color: transparent; /* 배경색 투명하게 */
-    padding: 0;               /* 내부 패딩 제거 (필요에 따라 설정) */
+    -webkit-appearance: none;
+    border: none;
+    background-color: transparent;
+    padding: 0;
     outline: none;
     cursor: default;
 }

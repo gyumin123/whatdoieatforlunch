@@ -254,13 +254,13 @@ function showWishError(msg) {
     }
 }
 
-function clearWishError() {
-    const err = document.getElementById('wishError');
-    if (err) {
-        err.textContent = '';
-        err.style.display = 'none';
-    }
-}
+// function clearWishError() {
+//     const err = document.getElementById('wishError');
+//     if (err) {
+//         err.textContent = '';
+//         err.style.display = 'none';
+//     }
+// }
 
 // 입력칸에서 추가하기
 function addWishFromInput() {

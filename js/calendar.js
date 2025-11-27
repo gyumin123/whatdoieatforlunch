@@ -525,7 +525,6 @@ function updateDiaryPlaceholderFromRoulette() {
         const storeName =
             parts.length > 1 ? parts.slice(1).join(' ') : rawName;
 
-
         textarea.placeholder =
             `‘${storeName}’에 다녀오셨나요? 그곳의 식사는 어떠셨나요?`;
     } catch (e) {
