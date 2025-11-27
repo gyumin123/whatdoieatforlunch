@@ -103,8 +103,12 @@ const drawRoulette = () => {
         text1.setAttribute('fill', '#333');
         text1.textContent = emoji;
         g.appendChild(text1);
-
         if (storeName) {
+            /*11월26일추가: 상호명 4글자이상일때 말줄임표*/
+            const trimmedName = storeName.length > 4
+                ? storeName.slice(0, 4) + "…"
+                : storeName;
+
             const text2 = document.createElementNS("http://www.w3.org/2000/svg", "text");
             text2.setAttribute('x', '50');
             text2.setAttribute('y', String(nameY));
@@ -112,7 +116,8 @@ const drawRoulette = () => {
             text2.setAttribute('font-size', '4.5');
             text2.setAttribute('font-weight', 'bold');
             text2.setAttribute('fill', '#333');
-            text2.textContent = storeName;
+            // text2.textContent = storeName; //기존코드
+            text2.textContent = trimmedName; // 11월26일 수정
             g.appendChild(text2);
         }
 
@@ -130,7 +135,7 @@ const updateDOM = () => {
         : 'none';
 
     spinBtn.disabled = isSpinning || menuItems.length === 0;
-    spinBtn.textContent = isSpinning ? '돌리는 중...' : '룰렛 돌리기 🎰';
+    spinBtn.textContent = isSpinning ? '돌리는 중...' : '룰렛 돌리기';
     spinBtn.classList.toggle('is-spinning', isSpinning);
 
     resultDisplay.classList.toggle('hidden', !result);

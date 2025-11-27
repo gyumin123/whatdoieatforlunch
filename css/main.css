@@ -79,7 +79,7 @@
     flex-shrink: 0;
     border: none;
     color: #fff;
-    font-size: 0.8rem;
+    font-size: 1rem;/*퀵메뉴폰트크기수정*/
     font-weight: 500;
     transition: 0.2s;
     position: relative;

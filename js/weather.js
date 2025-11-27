@@ -245,6 +245,22 @@ function renderWishList() {
         container.appendChild(item);
     });
 }
+//11월26일추가: ALERT창 대체문구 목적
+function showWishError(msg) {
+    const err = document.getElementById('wishError');
+    if (err) {
+        err.textContent = msg;
+        err.style.display = 'block';
+    }
+}
+
+function clearWishError() {
+    const err = document.getElementById('wishError');
+    if (err) {
+        err.textContent = '';
+        err.style.display = 'none';
+    }
+}
 
 // 입력칸에서 추가하기
 function addWishFromInput() {
@@ -255,7 +271,8 @@ function addWishFromInput() {
     if (!text) return;
 
     if (!ALLOWED_MENUS.includes(text)) {
-        alert('등록된 메뉴가 아닙니다. 음식 이름을 입력해 주세요.');
+        //11월26일수정: ALERT창 대체문구 목적
+        showWishError('등록된 메뉴가 아닙니다. 음식 이름을 입력해 주세요.');
         input.value = '';
         input.focus();
         return;
@@ -264,12 +281,14 @@ function addWishFromInput() {
     const list = loadWishList();
 
     if (list.length >= 7) {
-        alert('최대 7개까지 저장할 수 있습니다.');
+        //11월26일수정: ALERT창 대체문구 목적
+        showWishError('최대 7개까지 저장할 수 있습니다.');
         return;
     }
 
     if (list.includes(text)) {
-        alert('이미 목록에 있는 메뉴입니다.');
+        //11월26일수정: ALERT창 대체문구 목적
+        showWishError('이미 목록에 있는 메뉴입니다.');
         return;
     }
 

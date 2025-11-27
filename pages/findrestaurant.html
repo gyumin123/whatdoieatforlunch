@@ -51,26 +51,27 @@
         <label for="menu">
             <span>음식 메뉴</span>
             <select name="menu" id="menu" required>
-                <option value="" selected disabled>메뉴를 선택해주세요</option>
+                <option value="" selected disabled>메뉴 고르기</option><!--11:26문구수정-->
                 <option value="한식">한식</option>
                 <option value="일식">일식</option>
                 <option value="중식">중식</option>
                 <option value="양식">양식</option>
-                <option value="">상관없음</option>
+                <option value="">모두보기</option><!--11:26문구수정-->
             </select>
         </label>
 
         <label for="region">
             <span>지역 (대구) </span>
             <select name="region" id="region" required>
-                <option value="중구" >중구</option>
+                <option value="중구">중구</option>
+                <option value="" disabled>준비중입니다</option><!--11:26문구추가-->
             </select>
         </label>
 
         <label for="dong">
             <span>상세 주소(동) </span>
             <select required name="dong" id="dong">
-                <option value="" selected disabled>상세 동을 선택해주세요</option>
+                <option value="" selected disabled>상세동 고르기</option><!--11:26문구수정-->
                 <optgroup label="중구">
                     <option value="계산동">계산동</option> <!-- 7개-->
                     <option value="공평동">공평동</option>
@@ -171,7 +172,7 @@
             <button id="close-roulette-btn" class="close-btn close-icon"></button>
 
             <h2 class="modal-title clip-text-gradient">
-                오늘의 점심은? 🎯
+                오늘의 점심은?
             </h2>
 
             <div class="wheel-area">

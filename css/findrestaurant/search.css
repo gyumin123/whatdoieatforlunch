@@ -1,7 +1,8 @@
 
 #search {
     width: 60rem;
-    height: 23rem;
+    height: 28rem;/*11월26:수정*/
+    margin-top: 4.5rem;
     background: #eaeaeac9;
     backdrop-filter: blur(10px);
     position: absolute; /* 절대 위치 지정 */
@@ -27,7 +28,17 @@
     gap : 2rem;
     flex-direction: row;
     align-self: center;
-justify-content: center;}
+    justify-content: center;}
+
+/*11월26:추가*/
+#search #searchForm select {
+    flex: 1;
+    width: 8rem;
+    margin-left: 0.8rem;
+    margin-right: 0.2rem;
+}
+
+
 #search #searchForm .degree {
     top: 8rem;
     gap: 2rem;
@@ -37,7 +48,9 @@ justify-content: center;}
 }
 #search #searchForm .button {
     position: absolute;
-    bottom: -5rem;
+    margin-top: 1.5rem;/*11월26일추가*/
+    /*bottom: -5rem;*//*11월26일수정*/
+    top: calc(50% + 8.5rem);/*11월26일추가*/
     left: calc(50% - 4rem);
     background-image: linear-gradient(to right, #f06000, #ff8c42);    color: #fff;
     border: none;
@@ -173,22 +186,19 @@ input[type="range"]::-moz-range-thumb:hover {
     justify-content: space-between;
     font-size: 0.75rem;
     color: #666;
-    margin-top: 0.25rem;
+    margin-top: 1.25rem;
     position: relative;
-    margin-top: 1rem;
 }
 
 
 
 #hunger-marks {
-
     display: flex;
     justify-content: space-between;
     font-size: 0.75rem;
     color: #666;
-    margin-top: 0.25rem;
+    margin-top: 1.25rem;
     position: relative;
-    margin-top: 1rem;
 }
 
 
@@ -196,7 +206,7 @@ input[type="range"]::-moz-range-thumb:hover {
     grid-column: 1 / -1;
     display: flex;
     justify-content: flex-end;
-    margin-top: 1rem;
+    /*margin-top: -4rem;*/
 }
 
 .degree >.button-container >.button {
@@ -210,6 +220,7 @@ input[type="range"]::-moz-range-thumb:hover {
     cursor: pointer;
     box-shadow: 0 4px 14px rgba(240, 96, 0, 0.3);
     transition: all 0.3s ease;
+
 }
 
 .degree >.button-container >.button:hover {
@@ -222,17 +233,19 @@ input[type="range"]::-moz-range-thumb:hover {
     transform: translateY(0);
     box-shadow: 0 3px 10px rgba(240, 96, 0, 0.25);
 }
-/* Select & Date Input 세련된 스타일 */
+
 select, input[type="date"] {
     -webkit-appearance: none;
     -moz-appearance: none;
     appearance: none;
     background-color: transparent;
     border: none;
+    text-align: center;/*11-26수정*/
     border-bottom: 2px solid #d0d0d0;
     border-radius: 0;
     padding: 0.75rem 0;
-    font-size: 1rem;
+    font: inherit;
+    font-size: 1rem;/*11월26일 추가*/
     font-weight: 500;
     color: #888;
     cursor: pointer;
@@ -247,19 +260,29 @@ select {
     background-repeat: no-repeat;
     background-position: right center;
     padding-right: 2rem;
+    text-align: center;
+    text-align-last: center;
 }
 
 /* Placeholder 스타일 */
 select option[disabled] {
     color: #bbb;
+    text-align: center;
+    font-size: 0.85rem;
+
 }
+
 select[name="dong"] option:disabled {
     color: #bbb;
 }
-    /* 값이 선택된 경우 */
+
+
+/* 값이 선택된 경우 */
 select:valid, input[type="date"]:valid {
     color: #222;
     font-weight: 600;
+    text-align: center;
+    text-align-last: center;
 }
 
 /* Hover 효과 */
