@@ -263,6 +263,21 @@
     color: #fff;
 }
 
+.theme-best textarea {
+    resize: none !important;
+    overflow: hidden !important;
+}
+
+
+.theme-best textarea::-webkit-inner-spin-button,
+.theme-best textarea::-webkit-outer-spin-button {
+    -webkit-appearance: none !important;
+    margin: 0;
+}
+
+
+
+
 .theme-best {
     background: #fff;
     padding: 1.5rem 1.5rem;

@@ -110,7 +110,7 @@ function renderCards(container, data) {
             const isDummy = item.title === "나의 식단일기";
 
             return `
-    <div class="card postit-card" style="background:${color}">
+    <div class="card postit-card" style="background:${color}" spellcheck="false">
         ${!isDummy ? `
             <div class="card-btns">
                 <button class="edit-btn" data-title="${item.title}">✎</button>
@@ -190,8 +190,10 @@ if (themeList) {
 
         const textarea = document.createElement("textarea");
         textarea.value = originalText;
+        textarea.spellcheck = false;
         textarea.style.width = "100%";
-        textarea.style.height = "80%";
+        textarea.style.height = "auto";
+        textarea.style.minHeight = "12rem";
         textarea.style.fontSize = "0.9rem";
         textarea.style.fontWeight = "500";
         textarea.style.border = "none";
@@ -202,6 +204,15 @@ if (themeList) {
         textarea.style.lineHeight = "1.4";
         textarea.style.fontFamily = "inherit";
         textarea.style.zIndex = "10";
+        textarea.style.overflow = "hidden";
+
+        function autoResize(el) {
+            el.style.height = "auto";
+            el.style.height = (el.scrollHeight) + "px";
+        }
+
+        textarea.addEventListener("input", () => autoResize(textarea));
+        autoResize(textarea);
 
         pTag.replaceWith(textarea);
         textarea.focus();
